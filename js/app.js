@@ -23,18 +23,42 @@
   };
 
   const state = {
-    view: "home", // "home" | "lesson"
+    view: "home", // "home" | "lesson" | "retry"
     lessonId: null,
     tab: "explain", // "explain" | "quiz"
     qNumber: 1,
     section: "all", // "all" | "essay" | "mcq"
     filter: "all",
     localAttempt: null,
+    retrySnapshot: null, // snapshotted list of wrong/review question refs while in #retry-wrong
     searchQuery: "",
     openChapters: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]),
     _prevNum: null,
     _nextNum: null,
   };
+
+  function collectWrongQuestions() {
+    const out = [];
+    let idx = 1;
+    for (const l of getAllLessons()) {
+      for (const q of l.questions || []) {
+        const r = window.ChemStorage.getResult(q.id);
+        if (r && (r.status === "wrong" || r.status === "review")) {
+          out.push(
+            Object.assign({}, q, {
+              number: idx,
+              _origNumber: q.number,
+              _lessonId: l.id,
+              _lessonTitle: l.shortTitle || l.title,
+              _tag: `${l.id} Q${q.number}`,
+            })
+          );
+          idx++;
+        }
+      }
+    }
+    return out;
+  }
 
   function getCurriculum() {
     return (window.CHEM_DATA && window.CHEM_DATA.chapters) || [];
@@ -76,12 +100,23 @@
     const chapters = getCurriculum();
 
     let totalDone = 0;
+    let totalWrong = 0;
     let totalQs = 0;
 
+    for (const l of getAllLessons()) {
+      const st = window.ChemStorage.getLessonStats(l);
+      totalWrong += st.wrong + st.review;
+    }
+
     const overviewHtml = `
-      <button type="button" class="nav-overview ${state.view === "home" ? "active" : ""}" id="nav-home-btn">
+      <button type="button" class="nav-overview ${state.view === "home" ? "active" : ""}" id="nav-home-btn" style="margin-bottom:4px;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
         Course overview
+      </button>
+      <button type="button" class="nav-overview ${state.view === "retry" ? "active" : ""}" id="nav-retry-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Retry all wrong
+        <span class="nav-overview-count ${totalWrong === 0 ? "zero" : ""}">${totalWrong}</span>
       </button>
     `;
 
@@ -151,7 +186,21 @@
     if (foot) foot.textContent = `${totalDone} / ${totalQs} mastered`;
 
     const homeBtn = nav.querySelector("#nav-home-btn");
-    if (homeBtn) homeBtn.addEventListener("click", () => navigate("#home"));
+    if (homeBtn) homeBtn.addEventListener("click", () => {
+      closeMobileSidebar();
+      navigate("#home");
+    });
+
+    const retryBtn = nav.querySelector("#nav-retry-btn");
+    if (retryBtn) retryBtn.addEventListener("click", () => {
+      closeMobileSidebar();
+      state.retrySnapshot = null;
+      state.section = "all";
+      state.filter = "all";
+      state.qNumber = 1;
+      state.localAttempt = null;
+      navigate("#retry-wrong");
+    });
 
     nav.querySelectorAll("[data-toggle-ch]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -176,6 +225,10 @@
     if (!bc) return;
     if (state.view === "home") {
       bc.innerHTML = `<span class="breadcrumb-current">Course Overview</span>`;
+      return;
+    }
+    if (state.view === "retry") {
+      bc.innerHTML = `<span>Practice</span><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Retry All Wrong</span>`;
       return;
     }
     const lesson = getLesson(state.lessonId);
@@ -272,7 +325,7 @@
         <div class="stat-card">
           <div class="stat-label">To retry or review</div>
           <div class="stat-value">${totalWrong}</div>
-          <div class="stat-meta">wrong or flagged questions</div>
+          <div class="stat-meta">${totalWrong > 0 ? `<button type="button" class="btn btn-sm" id="home-retry-btn" style="margin-top:6px;">Retry all wrong (${totalWrong})</button>` : "wrong or flagged questions"}</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Lessons complete</div>
@@ -293,6 +346,17 @@
     main.querySelectorAll("[data-go-quiz]").forEach((b) => {
       b.addEventListener("click", () => navigate(`#lesson/${b.dataset.goQuiz}/q/1`));
     });
+    const homeRetryBtn = main.querySelector("#home-retry-btn");
+    if (homeRetryBtn) {
+      homeRetryBtn.addEventListener("click", () => {
+        state.retrySnapshot = null;
+        state.section = "all";
+        state.filter = "all";
+        state.qNumber = 1;
+        state.localAttempt = null;
+        navigate("#retry-wrong");
+      });
+    }
     const resetBtn = main.querySelector("#btn-reset-progress");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
@@ -315,6 +379,105 @@
     if (state.view === "home") {
       renderHome(main);
       window.ChemRenderMath(main);
+      return;
+    }
+
+    if (state.view === "retry") {
+      if (!state.retrySnapshot) {
+        state.retrySnapshot = collectWrongQuestions();
+      }
+      const qList = state.retrySnapshot;
+      const lessonSet = new Set(qList.map((x) => x._lessonId));
+      const remaining = collectWrongQuestions().length;
+
+      main.innerHTML = `
+        <header class="lesson-header">
+          <div class="lesson-kicker">
+            <span class="lesson-code">Retry</span>
+            <span>Across all chapters · ${remaining} remaining</span>
+          </div>
+          <h1 class="lesson-title">Retry all wrong questions</h1>
+          <p class="lesson-overview">
+            ${qList.length > 0
+              ? `Work through ${qList.length} wrong or flagged question${qList.length === 1 ? "" : "s"} from ${lessonSet.size} lesson${lessonSet.size === 1 ? "" : "s"}. Each card lets you answer fresh immediately and updates your saved progress.`
+              : "You have no wrong or flagged questions left across Chapters 1–9."}
+          </p>
+          ${qList.length > 0
+            ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+                 <button type="button" class="btn btn-sm" id="btn-refresh-retry">Refresh list (${remaining} left)</button>
+                 <button type="button" class="btn btn-sm" id="btn-clear-wrong">Clear all wrong flags</button>
+               </div>`
+            : `<button type="button" class="btn btn-primary" id="btn-back-home">Back to course overview</button>`}
+        </header>
+        <div id="lesson-body"></div>
+      `;
+
+      const backHome = main.querySelector("#btn-back-home");
+      if (backHome) backHome.addEventListener("click", () => navigate("#home"));
+
+      const refreshBtn = main.querySelector("#btn-refresh-retry");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", () => {
+          state.retrySnapshot = collectWrongQuestions();
+          state.section = "all";
+          state.filter = "all";
+          state.qNumber = 1;
+          state.localAttempt = null;
+          render();
+        });
+      }
+
+      const clearBtn = main.querySelector("#btn-clear-wrong");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (window.confirm("Reset all wrong and review flags back to unanswered? Your correct answers will stay saved.")) {
+            for (const q of collectWrongQuestions()) {
+              window.ChemStorage.clearResult(q.id);
+            }
+            state.retrySnapshot = [];
+            state.localAttempt = null;
+            render();
+          }
+        });
+      }
+
+      if (qList.length > 0) {
+        const virtualLesson = {
+          id: "retry",
+          title: "Retry All Wrong",
+          _isRetryView: true,
+          questions: qList,
+        };
+        const bodyEl = main.querySelector("#lesson-body");
+        window.ChemRenderQuiz(bodyEl, virtualLesson, state, {
+          onSectionChange(newSection) {
+            state.section = newSection;
+            state.filter = "all";
+            state.localAttempt = null;
+            render();
+          },
+          onFilterChange(newFilter) {
+            state.filter = newFilter;
+            state.localAttempt = null;
+            render();
+          },
+          onJump(num) {
+            state.localAttempt = null;
+            state.qNumber = num;
+            render();
+            window.scrollTo(0, 0);
+          },
+          onProgressUpdate() {
+            renderSidebar();
+          },
+          onRerender() {
+            render();
+          },
+        });
+      }
+
+      window.ChemRenderMath(main);
+      bindZoomTriggers(main);
       return;
     }
 
@@ -397,6 +560,10 @@
     const h = (hash || "").replace(/^#/, "");
     if (!h || h === "home") {
       state.view = "home";
+      return;
+    }
+    if (h === "retry-wrong") {
+      state.view = "retry";
       return;
     }
     const mQuiz = h.match(/^lesson\/([\d.]+)\/q\/(\d+)$/);
@@ -537,13 +704,23 @@
       if (e.key === "f" || e.key === "F") {
         e.preventDefault();
         toggleDrawer();
-      } else if (state.view === "lesson" && state.tab === "quiz") {
+      } else if ((state.view === "lesson" && state.tab === "quiz") || state.view === "retry") {
         if (e.key === "ArrowLeft" && state._prevNum != null) {
           state.localAttempt = null;
-          navigate(`#lesson/${state.lessonId}/q/${state._prevNum}`);
+          if (state.view === "retry") {
+            state.qNumber = state._prevNum;
+            render();
+          } else {
+            navigate(`#lesson/${state.lessonId}/q/${state._prevNum}`);
+          }
         } else if (e.key === "ArrowRight" && state._nextNum != null) {
           state.localAttempt = null;
-          navigate(`#lesson/${state.lessonId}/q/${state._nextNum}`);
+          if (state.view === "retry") {
+            state.qNumber = state._nextNum;
+            render();
+          } else {
+            navigate(`#lesson/${state.lessonId}/q/${state._nextNum}`);
+          }
         }
       }
     });

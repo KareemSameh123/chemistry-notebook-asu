@@ -141,6 +141,7 @@
       </div>
     `;
 
+    const isRetryView = Boolean(lesson._isRetryView);
     const jumpHtml = `
       <div class="jump-strip" aria-label="Jump to question">
         ${filtered
@@ -153,7 +154,8 @@
             ]
               .filter(Boolean)
               .join(" ");
-            return `<button type="button" class="${cls}" data-jump="${q.number}" aria-label="Question ${q.number}">${q.number}</button>`;
+            const label = isRetryView && q._tag ? q._tag : q.number;
+            return `<button type="button" class="${cls}" data-jump="${q.number}" aria-label="Question ${esc(label)}">${esc(label)}</button>`;
           })
           .join("")}
       </div>
@@ -181,9 +183,12 @@
     const q = activeQ;
     const saved = window.ChemStorage.getResult(q.id);
     const localState = state.localAttempt && state.localAttempt.qid === q.id ? state.localAttempt : null;
+    const displayTag = isRetryView && q._tag ? q._tag : `Q${q.number}`;
 
-    // Determine whether we are currently displaying a graded attempt
-    const showingResult = localState ? localState.graded : Boolean(saved && q.type !== "selfcheck");
+    // In retry view, clicking "Try again" or initially entering lets you re-answer immediately
+    const showingResult = localState
+      ? localState.graded
+      : Boolean(saved && q.type !== "selfcheck" && !isRetryView);
     const lastGrade = localState && localState.grade ? localState.grade : null;
     const currentStatus = localState && localState.status ? localState.status : saved ? saved.status : null;
     const savedInput = localState ? localState.input : saved ? saved.input : null;
@@ -377,8 +382,8 @@
       <article class="question-card" id="active-question-card">
         <div class="q-meta">
           <div class="q-meta-left">
-            <span class="lesson-code">Q${q.number}</span>
-            <span class="q-type-label">${esc(typeLabel(q.type))}</span>
+            <span class="lesson-code">${esc(displayTag)}</span>
+            <span class="q-type-label">${esc(typeLabel(q.type))}${isRetryView && q._lessonTitle ? ` · ${esc(q._lessonTitle)}` : ""}</span>
           </div>
           ${currentStatus ? `<span class="q-status-badge ${currentStatus}">${esc(statusLabel(currentStatus))}</span>` : ""}
         </div>
