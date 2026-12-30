@@ -82,6 +82,7 @@
 
   window.ChemRenderQuiz = function (container, lesson, state, callbacks) {
     const allQs = lesson.questions || [];
+    const isRetryView = Boolean(lesson._isRetryView);
     const section = state.section || "all"; // "all" | "essay" | "mcq"
     const filter = state.filter || "all";
 
@@ -144,7 +145,6 @@
       </div>
     `;
 
-    const isRetryView = Boolean(lesson._isRetryView);
     const jumpHtml = `
       <div class="jump-strip" aria-label="Jump to question">
         ${filtered
@@ -180,6 +180,10 @@
       container.querySelectorAll("[data-filter]").forEach((btn) => {
         btn.addEventListener("click", () => callbacks.onFilterChange(btn.dataset.filter));
       });
+      const emptyRetryBtn = container.querySelector("#btn-retry-lesson-wrong");
+      if (emptyRetryBtn) {
+        emptyRetryBtn.addEventListener("click", () => callbacks.onFilterChange("wrong"));
+      }
       return;
     }
 
@@ -188,17 +192,20 @@
     const localState = state.localAttempt && state.localAttempt.qid === q.id ? state.localAttempt : null;
     const displayTag = isRetryView && q._tag ? q._tag : `Q${q.number}`;
 
-    // In retry view, clicking "Try again" or initially entering lets you re-answer immediately
+    // In retry view, initially entering lets you re-answer fresh (blank input, solution hidden)
     const showingResult = localState
       ? localState.graded
       : Boolean(saved && q.type !== "selfcheck" && !isRetryView);
     const lastGrade = localState && localState.grade ? localState.grade : null;
     const currentStatus = localState && localState.status ? localState.status : saved ? saved.status : null;
-    const savedInput = localState ? localState.input : saved ? saved.input : null;
-    const showSolution =
-      (localState && localState.showSolution) ||
-      currentStatus === "wrong" ||
-      currentStatus === "review";
+    const savedInput = localState
+      ? localState.input
+      : isRetryView
+        ? q.type === "multipart" ? {} : ""
+        : saved ? saved.input : null;
+    const showSolution = localState
+      ? Boolean(localState.showSolution)
+      : !isRetryView && (currentStatus === "wrong" || currentStatus === "review");
 
     // Build answer input HTML
     let answerHtml = "";
