@@ -382,6 +382,7 @@
   max-width: var(--content-max);
   margin: 0 auto;
   width: 100%;
+  min-width: 0;
 }
 
 /* Mobile backdrop */
@@ -429,11 +430,15 @@
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform var(--dur-med) var(--ease);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--dur-med) var(--ease), visibility var(--dur-med) var(--ease);
 }
 
 .formula-drawer.open {
   transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .drawer-header {

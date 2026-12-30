@@ -128,13 +128,19 @@
 
         let visibleLessons = lessonsInCh;
         if (q) {
-          visibleLessons = lessonsInCh.filter(
+          const directMatches = lessonsInCh.filter(
             (l) =>
               l.id.toLowerCase().includes(q) ||
               l.title.toLowerCase().includes(q) ||
-              (l.shortTitle || "").toLowerCase().includes(q) ||
-              ch.title.toLowerCase().includes(q)
+              (l.shortTitle || "").toLowerCase().includes(q)
           );
+          if (directMatches.length > 0) {
+            visibleLessons = directMatches;
+          } else if (`ch ${ch.number}`.includes(q) || `chapter ${ch.number}`.includes(q) || ch.title.toLowerCase().includes(q)) {
+            visibleLessons = lessonsInCh;
+          } else {
+            visibleLessons = [];
+          }
         }
 
         for (const l of lessonsInCh) {
@@ -584,6 +590,7 @@
       if (state.lessonId !== mExp[1]) {
         state.section = "all";
         state.filter = "all";
+        state.qNumber = 1;
       }
       state.view = "lesson";
       state.lessonId = mExp[1];
@@ -636,6 +643,7 @@
     img.src = src;
     img.alt = caption || "Diagram";
     cap.textContent = caption || "";
+    window.ChemRenderMath(cap);
     lb.classList.add("open");
   }
   function closeLightbox() {
@@ -692,7 +700,7 @@
     });
 
     // Global keyboard shortcuts
-    document.addEventListener("keydown", (e) => {
+    window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeLightbox();
         toggleDrawer(false);
@@ -705,7 +713,14 @@
         e.preventDefault();
         toggleDrawer();
       } else if ((state.view === "lesson" && state.tab === "quiz") || state.view === "retry") {
-        if (e.key === "ArrowLeft" && state._prevNum != null) {
+        if (e.key === "Enter" && typeof state._submitActive === "function") {
+          // Only trigger if focus isn't already on another button (like Next/Prev/Show solution)
+          const isMcqOrBody = tag !== "button" || e.target.hasAttribute("data-mcq");
+          if (isMcqOrBody) {
+            e.preventDefault();
+            state._submitActive();
+          }
+        } else if (e.key === "ArrowLeft" && state._prevNum != null) {
           state.localAttempt = null;
           if (state.view === "retry") {
             state.qNumber = state._prevNum;

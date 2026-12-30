@@ -26,7 +26,7 @@
     return `
       <figure class="diagram-figure ${extraClass || ""}">
         <div class="diagram-matte" data-zoom-src="${esc(src)}" data-zoom-caption="${esc(caption || "")}" role="button" tabindex="0" aria-label="Zoom diagram: ${esc(caption || "Engineering diagram")}">
-          <img src="${esc(src)}" alt="${esc(caption || "Engineering diagram")}" loading="lazy">
+          <img src="${esc(src)}" alt="${esc(caption || "Engineering diagram")}">
         </div>
         ${caption ? `<figcaption class="diagram-caption">${esc(caption)}</figcaption>` : ""}
       </figure>

@@ -110,6 +110,9 @@
     if (!activeQ && filtered.length > 0) {
       activeQ = filtered[0];
       state.qNumber = activeQ.number;
+      if (!isRetryView && typeof history !== "undefined" && history.replaceState) {
+        history.replaceState(null, "", `#lesson/${lesson.id}/q/${activeQ.number}`);
+      }
     }
 
     const sectionBarHtml = `
@@ -192,12 +195,16 @@
     const localState = state.localAttempt && state.localAttempt.qid === q.id ? state.localAttempt : null;
     const displayTag = isRetryView && q._tag ? q._tag : `Q${q.number}`;
 
-    // In retry view, initially entering lets you re-answer fresh (blank input, solution hidden)
+    // In retry view, initially entering lets you re-answer fresh (blank input, solution hidden, no stale red badge)
     const showingResult = localState
       ? localState.graded
       : Boolean(saved && q.type !== "selfcheck" && !isRetryView);
     const lastGrade = localState && localState.grade ? localState.grade : null;
-    const currentStatus = localState && localState.status ? localState.status : saved ? saved.status : null;
+    const currentStatus = localState
+      ? localState.status
+      : isRetryView
+        ? null
+        : saved ? saved.status : null;
     const savedInput = localState
       ? localState.input
       : isRetryView
@@ -248,7 +255,7 @@
               ${showingResult ? `<span class="field-result-mark ${currentStatus === "correct" ? "ok" : "err"}">${currentStatus === "correct" ? "Correct" : "Incorrect"}</span>` : ""}
             </label>
             <div class="input-row ${rowState}">
-              <input id="num-input-${esc(q.id)}" class="num-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter value (e.g. 5.8e11 or 1.42)" value="${esc(val)}" data-field-single="1" ${showingResult ? "readonly" : ""}>
+              <input id="num-input-${esc(q.id)}" class="num-input" type="text" autocomplete="off" placeholder="Enter value (e.g. 5.8e11 or -141.09)" value="${esc(val)}" data-field-single="1" ${showingResult ? "readonly" : ""}>
               ${f.unit ? `<span class="unit-tag">${esc(f.unit)}</span>` : ""}
             </div>
           </div>
@@ -386,6 +393,8 @@
     const idx = filtered.findIndex((item) => item.number === q.number);
     const prevQ = idx > 0 ? filtered[idx - 1] : null;
     const nextQ = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+    const prevLabel = prevQ ? (isRetryView && prevQ._tag ? prevQ._tag : `Q${prevQ.number}`) : "";
+    const nextLabel = nextQ ? (isRetryView && nextQ._tag ? nextQ._tag : `Q${nextQ.number}`) : "";
 
     container.innerHTML = `
       ${sectionBarHtml}
@@ -410,13 +419,13 @@
       <div class="quiz-nav">
         <button type="button" class="btn" id="btn-prev-q" ${prevQ ? "" : "disabled"}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-          Previous${prevQ ? ` (Q${prevQ.number})` : ""}
+          Previous${prevLabel ? ` (${esc(prevLabel)})` : ""}
         </button>
         <div class="quiz-nav-hint">
           <span class="kbd">←</span><span class="kbd">→</span> navigate · <span class="kbd">Enter</span> check
         </div>
         <button type="button" class="btn ${nextQ ? "btn-primary" : ""}" id="btn-next-q" ${nextQ ? "" : "disabled"}>
-          Next${nextQ ? ` (Q${nextQ.number})` : ""}
+          Next${nextLabel ? ` (${esc(nextLabel)})` : ""}
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
@@ -619,8 +628,9 @@
     if (prevBtn && prevQ) prevBtn.addEventListener("click", () => callbacks.onJump(prevQ.number));
     if (nextBtn && nextQ) nextBtn.addEventListener("click", () => callbacks.onJump(nextQ.number));
 
-    // Expose prev/next for global keyboard shortcuts
+    // Expose prev/next and submit hook for global keyboard shortcuts
     state._prevNum = prevQ ? prevQ.number : null;
     state._nextNum = nextQ ? nextQ.number : null;
+    state._submitActive = !showingResult && q.type !== "selfcheck" ? submitAnswer : null;
   };
 })();

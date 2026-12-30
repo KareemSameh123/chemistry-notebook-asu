@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All 417 Questions Grader &amp; KaTeX Exhaustive Test</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 28px auto; padding: 0 20px; background: #fbfbf8; color: #18181b; }
+    .summary { font-family: monospace; font-size: 14px; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+    .summary.pass { background: #f0fdf4; border: 1px solid #86efac; color: #15803d; }
+    .summary.fail { background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; }
+    pre { font-size: 12.5px; background: #f4f3ee; padding: 12px; border-radius: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>All 417 Questions — Exhaustive Grader &amp; KaTeX Verification</h1>
+  <div id="summary" class="summary">Running…</div>
+  <pre id="details"></pre>
+  <div id="katex-sandbox" style="position:absolute;left:-99999px;top:0;width:800px;"></div>
+
+  <script src="../vendor/katex/katex.min.js"></script>
+  <script src="../vendor/katex/auto-render.min.js"></script>
+  <script src="../data/curriculum.js"></script>
+  <script src="../data/ch1-gases.js"></script>
+  <script src="../data/ch2-liquids.js"></script>
+  <script src="../data/ch3-alloys.js"></script>
+  <script src="../data/ch4-thermochem.js"></script>
+  <script src="../data/ch5-thermo.js"></script>
+  <script src="../data/ch6-solutions.js"></script>
+  <script src="../data/ch7-water-cement.js"></script>
+  <script src="../data/ch8-combustion.js"></script>
+  <script src="../data/ch9-solids.js"></script>
+  <script src="../js/grader.js"></script>
+  <script>
+    const G = window.ChemGrader;
+    const lessons = window.CHEM_DATA.lessons;
+    const sandbox = document.getElementById("katex-sandbox");
+    const failures = [];
+    const katexErrors = [];
+    let totalQ = 0;
+    let passedQ = 0;
+
+    function testKatex(label, strings) {
+      sandbox.innerHTML = "";
+      for (const s of strings) {
+        if (!s) continue;
+        const d = document.createElement("div");
+        d.textContent = String(s);
+        sandbox.appendChild(d);
+      }
+      window.renderMathInElement(sandbox, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+        ],
+        throwOnError: false,
+        strict: false,
+      });
+      sandbox.querySelectorAll(".katex-error").forEach((el) => {
+        katexErrors.push(`${label}: ${el.textContent} (${el.getAttribute("title") || ""})`);
+      });
+    }
+
+    for (const [lid, lesson] of Object.entries(lessons)) {
+      for (const q of lesson.questions) {
+        totalQ++;
+        let ok = true;
+        if (q.type === "mcq") {
+          const right = G.gradeQuestion(q, q.correctOption);
+          if (!right.correct) { ok = false; failures.push(`${q.id}: MCQ correctOption ${q.correctOption} failed`); }
+          const wrongOpt = (q.options || []).find((o) => o.key.toLowerCase() !== q.correctOption.toLowerCase());
+          if (!wrongOpt) { ok = false; failures.push(`${q.id}: no wrong MCQ option`); }
+          else if (G.gradeQuestion(q, wrongOpt.key).correct) { ok = false; failures.push(`${q.id}: wrong MCQ option ${wrongOpt.key} passed`); }
+        } else if (q.type === "numeric") {
+          const exp = q.field.accepted[0];
+          const r1 = G.gradeQuestion(q, String(exp));
+          if (!r1.correct) { ok = false; failures.push(`${q.id}: exact numeric ${exp} failed`); }
+          if (exp !== 0) {
+            const r2 = G.gradeQuestion(q, String(exp * 1.015));
+            if (!r2.correct) { ok = false; failures.push(`${q.id}: +1.5% rounded numeric failed`); }
+          }
+          const bogus = exp === 999999999 ? "-999999999" : "999999999";
+          if (G.gradeQuestion(q, bogus).correct) { ok = false; failures.push(`${q.id}: bogus numeric ${bogus} passed`); }
+        } else if (q.type === "multipart") {
+          const ansObj = {};
+          for (const f of q.fields) {
+            const it = f.inputType || "numeric";
+            if (it === "select") ansObj[f.id] = f.correct;
+            else if (it === "text") ansObj[f.id] = f.acceptedStrings[0];
+            else ansObj[f.id] = String(f.accepted[0]);
+          }
+          const rm = G.gradeQuestion(q, ansObj);
+          if (!rm.correct) {
+            ok = false;
+            failures.push(`${q.id}: multipart expected answers failed -> ${JSON.stringify(rm.fieldResults)}`);
+          }
+        } else if (q.type === "selfcheck") {
+          const rs = G.gradeQuestion(q, "test");
+          if (!rs.selfCheck) { ok = false; failures.push(`${q.id}: selfcheck flag missing`); }
+        } else {
+          ok = false;
+          failures.push(`${q.id}: unknown type ${q.type}`);
+        }
+        if (ok) passedQ++;
+
+        // Verify KaTeX across prompt, options, answerSummary, and solutionSteps
+        const strs = [
+          q.prompt,
+          q.answerSummary,
+          ...(q.options || []).map((o) => o.label),
+          ...(q.solutionSteps || []),
+        ];
+        testKatex(q.id, strs);
+      }
+    }
+
+    const allOk = failures.length === 0 && katexErrors.length === 0;
+    const sumEl = document.getElementById("summary");
+    sumEl.className = "summary " + (allOk ? "pass" : "fail");
+    sumEl.textContent = `${passedQ} / ${totalQ} questions graded OK · ${failures.length} grader failures · ${katexErrors.length} KaTeX errors`;
+    document.getElementById("details").textContent = allOk
+      ? `ALL ${totalQ} QUESTIONS PASSED GRADER + KATEX CHECKS WITH 0 ERRORS.`
+      : `FAILURES (${failures.length}):\n${failures.join("\n")}\n\nKATEX ERRORS (${katexErrors.length}):\n${katexErrors.join("\n")}`;
+  </script>
+</body>
+</html>

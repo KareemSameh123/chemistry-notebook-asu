@@ -2251,7 +2251,7 @@ window.CHEM_DATA.lessons["1.1"] = {
       "answerSummary": "(b) False",
       "solutionSteps": [
         "Source: m 1.pdf (p. 36, Sec 2 T/F #5).",
-        "By Dalton's law, $P_{\\text{total}}$ equals the **sum** of the partial pressures of all gases in the mixture."
+        "By Dalton's law, $P_{\\text{total}}$ equals the sum of the partial pressures of all gases in the mixture."
       ],
       "solutionTable": null,
       "solutionDiagram": null,
