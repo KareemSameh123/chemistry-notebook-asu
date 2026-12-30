@@ -27,6 +27,7 @@
     lessonId: null,
     tab: "explain", // "explain" | "quiz"
     qNumber: 1,
+    section: "all", // "all" | "essay" | "mcq"
     filter: "all",
     localAttempt: null,
     searchQuery: "",
@@ -363,6 +364,12 @@
       });
     } else {
       window.ChemRenderQuiz(bodyEl, lesson, state, {
+        onSectionChange(newSection) {
+          state.section = newSection;
+          state.filter = "all";
+          state.localAttempt = null;
+          render();
+        },
         onFilterChange(newFilter) {
           state.filter = newFilter;
           state.localAttempt = null;
@@ -394,6 +401,10 @@
     }
     const mQuiz = h.match(/^lesson\/([\d.]+)\/q\/(\d+)$/);
     if (mQuiz && getLesson(mQuiz[1])) {
+      if (state.lessonId !== mQuiz[1]) {
+        state.section = "all";
+        state.filter = "all";
+      }
       state.view = "lesson";
       state.lessonId = mQuiz[1];
       state.tab = "quiz";
@@ -403,6 +414,10 @@
     }
     const mExp = h.match(/^lesson\/([\d.]+)(?:\/explain)?$/);
     if (mExp && getLesson(mExp[1])) {
+      if (state.lessonId !== mExp[1]) {
+        state.section = "all";
+        state.filter = "all";
+      }
       state.view = "lesson";
       state.lessonId = mExp[1];
       state.tab = "explain";

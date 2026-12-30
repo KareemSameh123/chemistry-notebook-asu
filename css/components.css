@@ -549,6 +549,57 @@
 }
 
 /* Practice Questions View */
+.quiz-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.section-tabs {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 3px;
+  gap: 3px;
+}
+
+.section-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.section-tab:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.section-tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.section-tab.active {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-tab.active .tab-count {
+  color: var(--accent-ink);
+}
+
 .quiz-toolbar {
   display: flex;
   align-items: center;

@@ -16,18 +16,27 @@
     return "";
   }
 
-  function getFilteredQuestions(lesson, filter) {
-    const qs = lesson.questions || [];
+  function matchesSection(q, section) {
+    if (section === "mcq") return q.type === "mcq";
+    if (section === "essay") return q.type !== "mcq"; // numeric, multipart, selfcheck
+    return true;
+  }
+
+  function getSectionQuestions(lesson, section) {
+    return (lesson.questions || []).filter((q) => matchesSection(q, section));
+  }
+
+  function getFilteredQuestions(sectionQs, filter) {
     if (filter === "unanswered") {
-      return qs.filter((q) => !window.ChemStorage.getResult(q.id));
+      return sectionQs.filter((q) => !window.ChemStorage.getResult(q.id));
     }
     if (filter === "wrong") {
-      return qs.filter((q) => {
+      return sectionQs.filter((q) => {
         const r = window.ChemStorage.getResult(q.id);
         return r && (r.status === "wrong" || r.status === "review");
       });
     }
-    return qs;
+    return sectionQs;
   }
 
   function renderSolutionHTML(q, showSelfCheckButtons) {
@@ -73,9 +82,27 @@
 
   window.ChemRenderQuiz = function (container, lesson, state, callbacks) {
     const allQs = lesson.questions || [];
+    const section = state.section || "all"; // "all" | "essay" | "mcq"
     const filter = state.filter || "all";
-    const stats = window.ChemStorage.getLessonStats(lesson);
-    const filtered = getFilteredQuestions(lesson, filter);
+
+    const essayCount = allQs.filter((q) => q.type !== "mcq").length;
+    const mcqCount = allQs.filter((q) => q.type === "mcq").length;
+    const sectionQs = getSectionQuestions(lesson, section);
+
+    // Per-section status counts
+    let secCorrect = 0;
+    let secWrong = 0;
+    let secReview = 0;
+    for (const item of sectionQs) {
+      const r = window.ChemStorage.getResult(item.id);
+      if (!r) continue;
+      if (r.status === "correct") secCorrect++;
+      else if (r.status === "wrong") secWrong++;
+      else if (r.status === "review") secReview++;
+    }
+    const secAnswered = secCorrect + secWrong + secReview;
+
+    const filtered = getFilteredQuestions(sectionQs, filter);
 
     // Resolve current question inside filtered list
     let activeQ = filtered.find((q) => q.number === state.qNumber);
@@ -84,16 +111,32 @@
       state.qNumber = activeQ.number;
     }
 
-    const toolbarHtml = `
-      <div class="quiz-toolbar">
+    const sectionBarHtml = `
+      <div class="quiz-section-bar">
+        <div class="section-tabs" role="tablist" aria-label="Question type sections">
+          <button type="button" class="section-tab ${section === "all" ? "active" : ""}" role="tab" aria-selected="${section === "all"}" data-section="all">
+            All <span class="tab-count">${allQs.length}</span>
+          </button>
+          <button type="button" class="section-tab ${section === "essay" ? "active" : ""}" role="tab" aria-selected="${section === "essay"}" data-section="essay" ${essayCount === 0 ? "disabled" : ""}>
+            Essay &amp; problems <span class="tab-count">${essayCount}</span>
+          </button>
+          <button type="button" class="section-tab ${section === "mcq" ? "active" : ""}" role="tab" aria-selected="${section === "mcq"}" data-section="mcq" ${mcqCount === 0 ? "disabled" : ""}>
+            MCQ <span class="tab-count">${mcqCount}</span>
+          </button>
+        </div>
         <div class="quiz-counter">
           ${activeQ ? `Question ${activeQ.number} of ${allQs.length}` : `0 matching questions`}
-          · <span style="color:var(--ok);">${stats.correct} correct</span>${stats.wrong + stats.review > 0 ? ` · <span style="color:var(--err);">${stats.wrong + stats.review} to retry</span>` : ""}
+          · <span style="color:var(--ok);">${secCorrect} correct</span>${secWrong + secReview > 0 ? ` · <span style="color:var(--err);">${secWrong + secReview} to retry</span>` : ""}
         </div>
+      </div>
+    `;
+
+    const toolbarHtml = `
+      <div class="quiz-toolbar">
         <div class="filter-pills" role="group" aria-label="Filter questions">
-          <button type="button" class="filter-pill ${filter === "all" ? "active" : ""}" data-filter="all">All (${allQs.length})</button>
-          <button type="button" class="filter-pill ${filter === "unanswered" ? "active" : ""}" data-filter="unanswered">Unanswered (${allQs.length - stats.answered})</button>
-          <button type="button" class="filter-pill ${filter === "wrong" ? "active" : ""}" data-filter="wrong">Retry wrong (${stats.wrong + stats.review})</button>
+          <button type="button" class="filter-pill ${filter === "all" ? "active" : ""}" data-filter="all">All (${sectionQs.length})</button>
+          <button type="button" class="filter-pill ${filter === "unanswered" ? "active" : ""}" data-filter="unanswered">Unanswered (${sectionQs.length - secAnswered})</button>
+          <button type="button" class="filter-pill ${filter === "wrong" ? "active" : ""}" data-filter="wrong">Retry wrong (${secWrong + secReview})</button>
         </div>
       </div>
     `;
@@ -118,13 +161,17 @@
 
     if (!activeQ) {
       container.innerHTML = `
+        ${sectionBarHtml}
         ${toolbarHtml}
         <div class="empty-state">
           <h3>${filter === "wrong" ? "No wrong or review questions here" : "All questions answered"}</h3>
-          <p>${filter === "wrong" ? "You have no flagged mistakes left in this lesson." : "Switch back to All to review any question."}</p>
-          <button type="button" class="btn btn-primary" data-filter="all">Show all questions</button>
+          <p>${filter === "wrong" ? "You have no flagged mistakes left in this section." : "Switch back to All to review any question."}</p>
+          <button type="button" class="btn btn-primary" data-filter="all">Show all in section</button>
         </div>
       `;
+      container.querySelectorAll("[data-section]").forEach((btn) => {
+        btn.addEventListener("click", () => callbacks.onSectionChange(btn.dataset.section));
+      });
       container.querySelectorAll("[data-filter]").forEach((btn) => {
         btn.addEventListener("click", () => callbacks.onFilterChange(btn.dataset.filter));
       });
@@ -324,6 +371,7 @@
     const nextQ = idx < filtered.length - 1 ? filtered[idx + 1] : null;
 
     container.innerHTML = `
+      ${sectionBarHtml}
       ${toolbarHtml}
       ${jumpHtml}
       <article class="question-card" id="active-question-card">
@@ -356,6 +404,11 @@
         </button>
       </div>
     `;
+
+    // Wire section tabs (All / Essay & problems / MCQ)
+    container.querySelectorAll("[data-section]").forEach((btn) => {
+      btn.addEventListener("click", () => callbacks.onSectionChange(btn.dataset.section));
+    });
 
     // Wire filter pills
     container.querySelectorAll("[data-filter]").forEach((btn) => {
