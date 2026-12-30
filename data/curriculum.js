@@ -1,4 +1,4 @@
-/* Curriculum registry (Chapters 1–9, 16 lessons) + Global Formula Sheet */
+/* Curriculum registry (Chapters 1–8, 15 lessons) + Global Formula Sheet */
 window.CHEM_DATA = window.CHEM_DATA || { lessons: {} };
 
 window.CHEM_DATA.chapters = [
@@ -10,7 +10,6 @@ window.CHEM_DATA.chapters = [
   { number: 6, title: "Solutions (Solid–Liquid)", shortTitle: "Solutions", lessons: ["6.1"] },
   { number: 7, title: "Water Treatment & Cement", shortTitle: "Water & Cement", lessons: ["7.1", "7.2"] },
   { number: 8, title: "Fuel Combustion", shortTitle: "Fuel Combustion", lessons: ["8.1"] },
-  { number: 9, title: "Solids & Cubic Unit Cells", shortTitle: "Solids", lessons: ["9.1"] },
 ];
 
 window.CHEM_DATA.formulaSheet = [
@@ -147,17 +146,6 @@ window.CHEM_DATA.formulaSheet = [
       { label: "Theoretical & actual air", content: "$\\text{Theo. air} = \\text{O}_2\\times\\frac{100}{23}$ (or $\\frac{100}{20}$); $\\text{Actual air} = (1+x)\\times\\text{Theo. air}$" },
       { label: "Excess $\\text{O}_2$ & $\\text{N}_2$", content: "$\\text{Excess O}_2 = x \\times \\text{O}_{2,\\text{req}}$; $\\text{N}_2 = \\text{Actual air}\\times\\frac{77}{100} + \\text{N}_{2,\\text{fuel}}$" },
       { label: "Dry products", content: "$\\text{CO}_2 = \\text{C}\\times\\frac{44}{12} + \\text{CO}_{2,\\text{fuel}}$; $\\text{SO}_2 = \\text{S}\\times\\frac{64}{32}$. Omit $\\text{H}_2\\text{O}$ and ash." },
-    ],
-  },
-  {
-    id: "ch9",
-    shortLabel: "Ch 9",
-    title: "Chapter 9 — Solids & Unit Cells",
-    items: [
-      { label: "Simple Cubic (SC)", content: "$Z=1$, $a=2r$, APF $=52\\%$ (empty $48\\%$)" },
-      { label: "Body-Centred (BCC)", content: "$Z=2$, $a\\sqrt{3}=4r$, APF $=68\\%$ (empty $32\\%$)" },
-      { label: "Face-Centred (FCC)", content: "$Z=4$, $a\\sqrt{2}=4r$, APF $=74\\%$ (empty $26\\%$)" },
-      { label: "Density & molar volume", content: "$d = Z\\cdot\\frac{M}{N_A\\cdot a^3}$ ($a$ in cm; $1\\ \\text{pm}=10^{-10}\\ \\text{cm}$); $Z = a^3\\times\\frac{N_A}{M/d}$" },
     ],
   },
 ];
