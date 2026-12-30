@@ -7,7 +7,7 @@ window.CHEM_DATA.lessons["4.1"] = {
   "chapterTitle": "Thermochemistry & Rocket Propellants",
   "title": "Heat of Reaction, Formation, Combustion & Enthalpy Calculations",
   "shortTitle": "Enthalpy & Hess's Law",
-  "questionCount": 46,
+  "questionCount": 51,
   "explanation": {
     "overview": "Thermochemistry tracks the heat absorbed or evolved during chemical reactions and phase changes using enthalpy ($\\Delta H$). By combining standard heats of formation ($\\Delta H_f^{\\circ}$), combustion stoichiometry, and Hess's Law, you can calculate the exact energy flow for any reaction without running it in the lab.",
     "readingTime": "10 min",
@@ -1591,6 +1591,196 @@ window.CHEM_DATA.lessons["4.1"] = {
         "Source: m2.pdf (p. 11, Q13).",
         "Multiply Eq 1 by $3$: $3(-393.5) = -1{,}180.5\\text{ kJ}$. Reverse Eq 2 and multiply by $2$: $+1{,}648.4\\text{ kJ}$.",
         "Sum: $1{,}648.4 - 1{,}180.5 = +467.9\\text{ kJ}$."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "4.1-q47",
+      "number": 47,
+      "type": "numeric",
+      "prompt": "Calculate $\\Delta H^{\\circ}_{\\text{combustion}}$ (in $\\text{kcal/mol}$) for the combustion of ammonia, $\\text{NH}_3(g)$, to give nitric oxide $\\text{NO}(g)$ and $\\text{H}_2\\text{O}(l)$. The standard enthalpies of formation $\\Delta H_f^{\\circ}$ are $-68.32\\ \\text{kcal/mol}$ for $\\text{H}_2\\text{O}(l)$, $-11.02\\ \\text{kcal/mol}$ for $\\text{NH}_3(g)$, and $+21.57\\ \\text{kcal/mol}$ for $\\text{NO}(g)$.",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "field": {
+        "label": "$\\Delta H^{\\circ}_{\\text{combustion}}$",
+        "unit": "kcal/mol",
+        "accepted": [
+          -69.9,
+          -69.89
+        ],
+        "tolerance": 0.02
+      },
+      "answerSummary": "$\\Delta H^{\\circ}_{\\text{combustion}} = -69.9\\ \\text{kcal/mol}$",
+      "solutionSteps": [
+        "Write the balanced combustion equation for $1\\ \\text{mol}$ of $\\text{NH}_3(g)$: $\\text{NH}_3(g) + \\frac{5}{4}\\text{O}_2(g) \\rightarrow \\text{NO}(g) + \\frac{3}{2}\\text{H}_2\\text{O}(l)$.",
+        "Apply $\\Delta H^{\\circ}_{\\text{rxn}} = \\Sigma\\Delta H_f^{\\circ}(\\text{Products}) - \\Sigma\\Delta H_f^{\\circ}(\\text{Reactants})$ with $\\Delta H_f^{\\circ}(\\text{O}_2(g)) = 0$:",
+        "$\\Delta H^{\\circ}_{\\text{comb}} = \\left[1(21.57) + \\frac{3}{2}(-68.32)\\right] - \\left[1(-11.02) + 0\\right]$",
+        "$\\Delta H^{\\circ}_{\\text{comb}} = (21.57 - 102.48) + 11.02 = -69.89\\ \\text{kcal/mol} \\approx -69.9\\ \\text{kcal/mol}$."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "4.1-q48",
+      "number": 48,
+      "type": "numeric",
+      "prompt": "The thermite reaction involves aluminum and iron(III) oxide:\n$$2\\,\\text{Al}(s) + \\text{Fe}_2\\text{O}_3(s) \\rightarrow \\text{Al}_2\\text{O}_3(s) + 2\\,\\text{Fe}(l)$$\nThis reaction is highly exothermic and the liquid iron formed is used to weld metals. Explain why $\\text{Fe}(l)$ has a non-zero value for $\\Delta H_f^{\\circ}$, and calculate the heat released in kilojoules per gram of $\\text{Al}$ reacted with $\\text{Fe}_2\\text{O}_3$.\n($\\Delta H_f^{\\circ}$ for $\\text{Fe}(l) = +12.40\\ \\text{kJ/mol}$, $\\Delta H_f^{\\circ}$ for $\\text{Al}_2\\text{O}_3(s) = -1669.8\\ \\text{kJ/mol}$, $\\Delta H_f^{\\circ}$ for $\\text{Fe}_2\\text{O}_3(s) = -822.2\\ \\text{kJ/mol}$, $\\text{Al} = 27$.)",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "field": {
+        "label": "Heat released per gram of Al",
+        "unit": "kJ/g",
+        "accepted": [
+          -15.24,
+          -15.25
+        ],
+        "tolerance": 0.02,
+        "ignoreSign": true,
+        "signNote": "The reaction is exothermic ($\\Delta H = -15.24\\text{ kJ/g}$); $+15.24\\text{ kJ/g}$ is accepted as the magnitude of heat released."
+      },
+      "answerSummary": "$-15.25\\ \\text{kJ/g}$ of Al ($\\text{Fe}(l)$ is not iron's standard solid state at $25^{\\circ}\\text{C}$)",
+      "solutionSteps": [
+        "Why $\\Delta H_f^{\\circ}(\\text{Fe}(l)) \\neq 0$: An element has $\\Delta H_f^{\\circ} = 0$ only in its most stable standard physical state at $25^{\\circ}\\text{C}$ and $1\\ \\text{atm}$, which is solid iron $\\text{Fe}(s)$. Converting $\\text{Fe}(s) \\rightarrow \\text{Fe}(l)$ absorbs enthalpy ($+12.40\\ \\text{kJ/mol}$).",
+        "Calculate $\\Delta H^{\\circ}_{\\text{rxn}}$ for the balanced equation ($2\\ \\text{mol Al}$):",
+        "$\\Delta H^{\\circ}_{\\text{rxn}} = \\left[(-1669.8) + 2(12.40)\\right] - \\left[2(0) + (-822.2)\\right] = -1645.0 + 822.2 = -822.8\\ \\text{kJ}$.",
+        "Mass of $2\\ \\text{mol Al} = 2 \\times 27 = 54\\ \\text{g}$ (or $53.96\\ \\text{g}$ using $26.98\\ \\text{g/mol}$).",
+        "Heat per gram of Al $= \\frac{-822.8\\ \\text{kJ}}{54\\ \\text{g}} = -15.24\\ \\text{kJ/g}$ (or $-15.25\\ \\text{kJ/g}$ with $26.98\\ \\text{g/mol}$)."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "4.1-q49",
+      "number": 49,
+      "type": "mcq",
+      "prompt": "For which of the following reactions does $\\Delta H^{\\circ}_{\\text{rxn}} = \\Delta H^{\\circ}_f$?",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "options": [
+        {
+          "key": "a",
+          "label": "$\\text{H}_2(g) + \\text{S}(s) + 2\\,\\text{O}_2(s) \\rightarrow \\text{H}_2\\text{SO}_4(l)$"
+        },
+        {
+          "key": "b",
+          "label": "$2\\,\\text{C}(s) + 2\\,\\text{H}_2(g) + \\text{O}_2(g) \\rightarrow \\text{CH}_3\\text{COOH}(l)$"
+        },
+        {
+          "key": "c",
+          "label": "$\\text{C}(\\text{diamond}) + \\text{O}_2(g) \\rightarrow \\text{CO}_2(g)$"
+        },
+        {
+          "key": "d",
+          "label": "$\\text{H}_2(g) + \\text{CuO}(s) \\rightarrow \\text{H}_2\\text{O}(l) + \\text{Cu}(s)$"
+        },
+        {
+          "key": "e",
+          "label": "$\\text{O}(g) + \\text{O}_2(g) \\rightarrow \\text{O}_3(g)$"
+        }
+      ],
+      "correctOption": "b",
+      "answerSummary": "(b) $2\\,\\text{C}(s) + 2\\,\\text{H}_2(g) + \\text{O}_2(g) \\rightarrow \\text{CH}_3\\text{COOH}(l)$",
+      "solutionSteps": [
+        "For $\\Delta H^{\\circ}_{\\text{rxn}}$ to equal $\\Delta H^{\\circ}_f$, the reaction must form exactly $1\\ \\text{mol}$ of a single compound directly from its constituent elements in their most stable standard states at $25^{\\circ}\\text{C}$ and $1\\ \\text{atm}$.",
+        "(a) Incorrect: oxygen is written as solid $\\text{O}_2(s)$ instead of gaseous $\\text{O}_2(g)$.",
+        "(b) Correct: forms $1\\ \\text{mol}$ of $\\text{CH}_3\\text{COOH}(l)$ from standard-state elements $\\text{C}(s,\\text{graphite})$, $\\text{H}_2(g)$, and $\\text{O}_2(g)$.",
+        "(c) Incorrect: $\\text{C}(\\text{diamond})$ is not the standard reference allotrope of carbon ($\\text{C}(\\text{graphite})$ is).",
+        "(d) Incorrect: $\\text{CuO}(s)$ is a compound, not a pure element.",
+        "(e) Incorrect: monatomic $\\text{O}(g)$ is not the standard state of oxygen ($\\text{O}_2(g)$ is)."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "4.1-q50",
+      "number": 50,
+      "type": "numeric",
+      "prompt": "Gaseous ozone is bubbled through a water–ice mixture at $0^{\\circ}\\text{C}$. As the $\\text{O}_3(g)$ decomposes to form $\\text{O}_2(g)$, the enthalpy of reaction is absorbed by the ice:\n$$2\\,\\text{O}_3(g) \\rightarrow 3\\,\\text{O}_2(g) \\qquad \\Delta_r H^{\\circ} = -285.4\\ \\text{kJ}$$\nGiven that the heat of fusion of ice is $6.0095\\ \\text{kJ}\\cdot\\text{mol}^{-1}$, determine the mass of ice that melts for each gram of $\\text{O}_3$ that decomposes. ($\\text{O} = 16$, $\\text{H} = 1$)",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "field": {
+        "label": "Mass of ice melted",
+        "unit": "g",
+        "accepted": [
+          8.905,
+          8.91
+        ],
+        "tolerance": 0.02
+      },
+      "answerSummary": "$m_{\\text{ice}} = 8.91\\ \\text{g}$",
+      "solutionSteps": [
+        "Molar mass of ozone ($\\text{O}_3$) $= 3 \\times 16 = 48\\ \\text{g/mol}$, so $1.00\\ \\text{g}$ of $\\text{O}_3$ is $n(\\text{O}_3) = \\frac{1}{48} = 0.02083\\ \\text{mol}$.",
+        "The balanced equation releases $285.4\\ \\text{kJ}$ per $2\\ \\text{mol O}_3$, i.e., $142.7\\ \\text{kJ}$ per mole of $\\text{O}_3$.",
+        "Heat released by $1.00\\ \\text{g O}_3$: $q = 0.02083 \\times 142.7 = 2.973\\ \\text{kJ}$.",
+        "Moles of ice melted: $n(\\text{ice}) = \\frac{q}{\\Delta H_{\\text{fus}}} = \\frac{2.973}{6.0095} = 0.4947\\ \\text{mol}$.",
+        "Mass of ice melted ($M_{\\text{H}_2\\text{O}} = 18\\ \\text{g/mol}$): $m_{\\text{ice}} = 0.4947 \\times 18 = 8.91\\ \\text{g}$."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "4.1-q51",
+      "number": 51,
+      "type": "multipart",
+      "prompt": "Until recently, methanol ($\\text{CH}_3\\text{OH}$) was used as fuel in high-performance engines in race cars. Compare the standard enthalpy of combustion per gram of liquid methanol with that per gram of gasoline (assumed to be pure liquid octane, $\\text{C}_8\\text{H}_{18}$).\nGiven: $\\Delta H_f^{\\circ}(\\text{CO}_2(g)) = -394\\ \\text{kJ/mol}$, $\\Delta H_f^{\\circ}(\\text{H}_2\\text{O}(l)) = -286\\ \\text{kJ/mol}$, $\\Delta H_f^{\\circ}(\\text{CH}_3\\text{OH}(l)) = -238.6\\ \\text{kJ/mol}$, $\\Delta H_f^{\\circ}(\\text{C}_8\\text{H}_{18}(l)) = -249.9\\ \\text{kJ/mol}$ ($\\text{C} = 12$, $\\text{H} = 1$, $\\text{O} = 16$).",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "fields": [
+        {
+          "id": "methanol",
+          "label": "Methanol combustion heat per gram",
+          "unit": "kJ/g",
+          "inputType": "numeric",
+          "accepted": [
+            -22.73,
+            -22.68
+          ],
+          "tolerance": 0.02,
+          "ignoreSign": true,
+          "signNote": "Combustion is exothermic ($-22.73\\text{ kJ/g}$); $+22.73\\text{ kJ/g}$ is accepted as magnitude."
+        },
+        {
+          "id": "octane",
+          "label": "Octane (gasoline) combustion heat per gram",
+          "unit": "kJ/g",
+          "inputType": "numeric",
+          "accepted": [
+            -48.04,
+            -47.9
+          ],
+          "tolerance": 0.02,
+          "ignoreSign": true,
+          "signNote": "Combustion is exothermic ($-48.04\\text{ kJ/g}$); $+48.04\\text{ kJ/g}$ is accepted as magnitude."
+        },
+        {
+          "id": "winner",
+          "label": "Which fuel releases more energy per gram?",
+          "inputType": "select",
+          "options": [
+            "Methanol (CH3OH)",
+            "Gasoline / Octane (C8H18)"
+          ],
+          "correct": "Gasoline / Octane (C8H18)"
+        }
+      ],
+      "answerSummary": "Methanol: $-22.73\\ \\text{kJ/g}$; Octane: $-48.04\\ \\text{kJ/g}$ (Gasoline/Octane releases more than twice the energy per gram)",
+      "solutionSteps": [
+        "Methanol combustion: $\\text{CH}_3\\text{OH}(l) + \\frac{3}{2}\\text{O}_2(g) \\rightarrow \\text{CO}_2(g) + 2\\,\\text{H}_2\\text{O}(l)$, with $M = 12 + 4 + 16 = 32\\ \\text{g/mol}$.",
+        "$\\Delta H^{\\circ}_{\\text{comb}}(\\text{CH}_3\\text{OH}) = \\left[(-394) + 2(-286)\\right] - (-238.6) = -727.4\\ \\text{kJ/mol} \\Rightarrow \\frac{-727.4}{32} = -22.73\\ \\text{kJ/g}$.",
+        "Octane combustion: $\\text{C}_8\\text{H}_{18}(l) + \\frac{25}{2}\\text{O}_2(g) \\rightarrow 8\\,\\text{CO}_2(g) + 9\\,\\text{H}_2\\text{O}(l)$, with $M = 8(12) + 18(1) = 114\\ \\text{g/mol}$.",
+        "$\\Delta H^{\\circ}_{\\text{comb}}(\\text{C}_8\\text{H}_{18}) = \\left[8(-394) + 9(-286)\\right] - (-249.9) = -5{,}476.1\\ \\text{kJ/mol} \\Rightarrow \\frac{-5476.1}{114} = -48.04\\ \\text{kJ/g}$.",
+        "Comparison: Gasoline (octane) releases more than twice as much heat per gram ($48.04\\ \\text{kJ/g}$ vs. $22.73\\ \\text{kJ/g}$)."
       ],
       "solutionTable": null,
       "solutionDiagram": null,

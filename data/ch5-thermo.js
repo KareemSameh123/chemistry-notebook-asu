@@ -7,7 +7,7 @@ window.CHEM_DATA.lessons["5.1"] = {
   "chapterTitle": "Thermodynamics",
   "title": "The First Law of Thermodynamics",
   "shortTitle": "First Law",
-  "questionCount": 22,
+  "questionCount": 23,
   "explanation": {
     "overview": "The First Law of Thermodynamics is conservation of energy applied to chemical systems: heat ($q$) and work ($w$) are the two ways energy crosses a system boundary to change its internal energy ($\\Delta E$). Mastering this course's sign convention ($\\Delta E = q - w$) and recognizing constant-volume vs. constant-pressure keywords lets you convert effortlessly between $q_v$ ($\\Delta E$) and $q_p$ ($\\Delta H$).",
     "readingTime": "9 min",
@@ -1021,6 +1021,66 @@ window.CHEM_DATA.lessons["5.1"] = {
       "solutionSteps": [
         "Source: Ch5 Part 2 PDF (p. 43, #31), Final Revision 1 22_23.pdf (p. 16, Q27), & m 3.pdf (p. 11, Q40).",
         "Gas moles only: $\\Delta n_g = (2 + 3) - 3 = +2$. Thus $\\Delta H = \\Delta E + 2RT$."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "5.1-q23",
+      "number": 23,
+      "type": "multipart",
+      "prompt": "The combustion of $1\\ \\text{g}$ of $\\text{C}_6\\text{H}_{12}(l)$ in a bomb calorimeter evolves $46.48\\ \\text{kJ}$ of heat at $25^{\\circ}\\text{C}$. Calculate:\n(a) $q_v$ (in $\\text{kJ/mol}$)\n(b) $\\Delta H^{\\circ}$ of this reaction (in $\\text{kJ/mol}$)\n(c) $\\Delta H_f^{\\circ}$ of $\\text{C}_6\\text{H}_{12}(l)$ (in $\\text{kJ/mol}$)\n($\\Delta H_f^{\\circ}(\\text{CO}_2(g)) = -393.5\\ \\text{kJ/mol}$, $\\Delta H_f^{\\circ}(\\text{H}_2\\text{O}(l)) = -285.8\\ \\text{kJ/mol}$, $\\text{C} = 12$, $\\text{H} = 1$, $\\text{O} = 16$.)",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "fields": [
+        {
+          "id": "qv",
+          "label": "(a) $q_v$ ($\\Delta E$)",
+          "unit": "kJ/mol",
+          "inputType": "numeric",
+          "accepted": [
+            -3904.3,
+            -3912
+          ],
+          "tolerance": 0.02,
+          "ignoreSign": true,
+          "signNote": "Heat is evolved ($q_v = -3904.3\\text{ to }-3912\\text{ kJ/mol}$); magnitude is accepted."
+        },
+        {
+          "id": "dh",
+          "label": "(b) $\\Delta H^{\\circ}$ of reaction",
+          "unit": "kJ/mol",
+          "inputType": "numeric",
+          "accepted": [
+            -3911.8,
+            -3919
+          ],
+          "tolerance": 0.02,
+          "ignoreSign": true,
+          "signNote": "Combustion is exothermic ($\\Delta H^{\\circ} = -3911.8\\text{ to }-3919\\text{ kJ/mol}$); magnitude is accepted."
+        },
+        {
+          "id": "dhf",
+          "label": "(c) $\\Delta H_f^{\\circ}$ of $\\text{C}_6\\text{H}_{12}(l)$",
+          "unit": "kJ/mol",
+          "inputType": "numeric",
+          "accepted": [
+            -164.05,
+            -157
+          ],
+          "tolerance": 0.02
+        }
+      ],
+      "answerSummary": "$q_v = -3{,}904.3\\ \\text{kJ/mol}$ ($-3{,}912$ with $M=84.16$); $\\Delta H^{\\circ} = -3{,}911.8\\ \\text{kJ/mol}$ ($-3{,}919$); $\\Delta H_f^{\\circ} = -164.1\\ \\text{kJ/mol}$ ($-157$)",
+      "solutionSteps": [
+        "Balanced combustion reaction: $\\text{C}_6\\text{H}_{12}(l) + 9\\,\\text{O}_2(g) \\rightarrow 6\\,\\text{CO}_2(g) + 6\\,\\text{H}_2\\text{O}(l)$, so $\\Delta n_g = 6 - 9 = -3\\ \\text{mol}$.",
+        "(a) Using integer atomic masses $M(\\text{C}_6\\text{H}_{12}) = 6(12) + 12(1) = 84\\ \\text{g/mol}$: $q_v = \\Delta E = -46.48 \\times 84 = -3{,}904.3\\ \\text{kJ/mol}$ (using exact $M = 84.16\\ \\text{g/mol}$ gives $-3{,}912\\ \\text{kJ/mol}$).",
+        "(b) $\\Delta H^{\\circ} = \\Delta E + \\Delta n_g RT = -3{,}904.3 + (-3)(0.008314)(298) = -3{,}904.3 - 7.43 = -3{,}911.8\\ \\text{kJ/mol}$ (or $-3{,}919\\ \\text{kJ/mol}$ using $M = 84.16$).",
+        "(c) $\\Delta H^{\\circ}_{\\text{rxn}} = 6\\,\\Delta H_f^{\\circ}(\\text{CO}_2) + 6\\,\\Delta H_f^{\\circ}(\\text{H}_2\\text{O}) - \\Delta H_f^{\\circ}(\\text{C}_6\\text{H}_{12})$:",
+        "$6(-393.5) + 6(-285.8) = -2{,}361.0 - 1{,}714.8 = -4{,}075.8\\ \\text{kJ/mol}$.",
+        "$\\Delta H_f^{\\circ}(\\text{C}_6\\text{H}_{12}(l)) = -4{,}075.8 - (-3{,}911.8) = -164.0\\ \\text{kJ/mol}$ (or $-156.6 \\approx -157\\ \\text{kJ/mol}$ using $M = 84.16$; both answers are accepted)."
       ],
       "solutionTable": null,
       "solutionDiagram": null,

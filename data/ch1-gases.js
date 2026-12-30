@@ -7,7 +7,7 @@ window.CHEM_DATA.lessons["1.1"] = {
   "chapterTitle": "Gaseous State & Work",
   "title": "States of Matter, Factors Affecting Gas & Ideal Gas Law",
   "shortTitle": "Ideal Gas Law",
-  "questionCount": 61,
+  "questionCount": 65,
   "explanation": {
     "overview": "Gases expand to fill any container, and their macroscopic state is completely described by four variables: pressure ($P$), volume ($V$), absolute temperature ($T$), and moles ($n$). Combining Boyle's, Charles's, Gay-Lussac's, and Avogadro's laws yields the Ideal Gas Law ($PV = nRT$), which connects directly to gas density, molar mass, molecule counts, chemical stoichiometry, and gases collected over water.",
     "readingTime": "12 min",
@@ -2433,6 +2433,134 @@ window.CHEM_DATA.lessons["1.1"] = {
       "solutionTable": null,
       "solutionDiagram": null,
       "solutionDiagramCaption": null
+    },
+    {
+      "id": "1.1-q62",
+      "number": 62,
+      "type": "multipart",
+      "prompt": "(a) If $0.55\\ \\text{g}$ of a gas occupies $0.2\\ \\text{L}$ at $0.968\\ \\text{atm}$ and $298\\ \\text{K}$, what is the molecular mass of the gas?\n(b) Calculate the density of methane ($\\text{CH}_4$) gas in $\\text{g/L}$ at $25^{\\circ}\\text{C}$ and $0.978\\ \\text{atm}$ ($\\text{C} = 12$, $\\text{H} = 1$).",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "fields": [
+        {
+          "id": "molar_mass",
+          "label": "(a) Molecular mass ($M$)",
+          "unit": "g/mol",
+          "inputType": "numeric",
+          "accepted": [
+            69.42,
+            69.47
+          ],
+          "tolerance": 0.02
+        },
+        {
+          "id": "density",
+          "label": "(b) Density of $\\text{CH}_4$ ($d$)",
+          "unit": "g/L",
+          "inputType": "numeric",
+          "accepted": [
+            0.64,
+            0.64
+          ],
+          "tolerance": 0.02
+        }
+      ],
+      "answerSummary": "(a) $M = 69.4\\ \\text{g/mol}$; (b) $d = 0.640\\ \\text{g/L}$",
+      "solutionSteps": [
+        "(a) Use the ideal gas law $PV = \\frac{m}{M}RT$ rearranged for molecular mass: $M = \\frac{mRT}{PV}$.",
+        "$M = \\frac{0.55 \\times 0.082 \\times 298}{0.968 \\times 0.2} = \\frac{13.44}{0.1936} = 69.42\\ \\text{g/mol}$ (using $R = 0.08206$ gives $69.47\\ \\text{g/mol}$).",
+        "(b) Molar mass of $\\text{CH}_4$: $M = 12 + 4(1) = 16\\ \\text{g/mol}$; $T = 25 + 273 = 298\\ \\text{K}$.",
+        "$d = \\frac{PM}{RT} = \\frac{0.978 \\times 16}{0.082 \\times 298} = \\frac{15.648}{24.436} = 0.640\\ \\text{g/L}$."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "1.1-q63",
+      "number": 63,
+      "type": "numeric",
+      "prompt": "What volume of $\\text{N}_2$, measured at $98.0\\ \\text{kPa}$ and $26^{\\circ}\\text{C}$, is produced when $75.0\\ \\text{g}$ of $\\text{NaN}_3$ is decomposed?\n$$2\\,\\text{NaN}_3(s) \\xrightarrow{\\Delta} 2\\,\\text{Na}(l) + 3\\,\\text{N}_2(g)$$\n($\\text{Na} = 23$, $\\text{N} = 14$)",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "field": {
+        "label": "Volume of $\\text{N}_2$ ($V$)",
+        "unit": "L",
+        "accepted": [
+          43.9,
+          43.87
+        ],
+        "tolerance": 0.02
+      },
+      "answerSummary": "$V = 43.9\\ \\text{L}$",
+      "solutionSteps": [
+        "Molar mass of $\\text{NaN}_3 = 23 + 3(14) = 65\\ \\text{g/mol}$.",
+        "Moles of $\\text{NaN}_3$: $n(\\text{NaN}_3) = \\frac{75.0}{65} = 1.1538\\ \\text{mol}$.",
+        "From the balanced equation ($2\\ \\text{mol NaN}_3 \\to 3\\ \\text{mol N}_2$): $n(\\text{N}_2) = \\frac{3}{2} \\times 1.1538 = 1.7308\\ \\text{mol}$.",
+        "Convert conditions: $T = 26 + 273 = 299\\ \\text{K}$, and $P = \\frac{98.0\\ \\text{kPa}}{101.325\\ \\text{kPa/atm}} = 0.9672\\ \\text{atm}$ (note: the original sheet printed $98.0\\ \\text{kPa}$ with a faded 'k').",
+        "$V = \\frac{nRT}{P} = \\frac{1.7308 \\times 0.082 \\times 299}{0.9672} = 43.9\\ \\text{L}$."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "1.1-q64",
+      "number": 64,
+      "type": "numeric",
+      "prompt": "A student adds $4.00\\ \\text{g}$ of dry ice (solid $\\text{CO}_2$) to an empty balloon. What will be the volume of the balloon at STP after all the dry ice sublimes (converts to gaseous $\\text{CO}_2$)? ($\\text{C} = 12$, $\\text{O} = 16$)",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "field": {
+        "label": "Volume at STP ($V$)",
+        "unit": "L",
+        "accepted": [
+          2.04,
+          2.036
+        ],
+        "tolerance": 0.02
+      },
+      "answerSummary": "$V = 2.04\\ \\text{L}$",
+      "solutionSteps": [
+        "Molar mass of $\\text{CO}_2 = 12 + 2(16) = 44\\ \\text{g/mol}$.",
+        "Moles of $\\text{CO}_2$: $n = \\frac{4.00}{44} = 0.09091\\ \\text{mol}$.",
+        "At STP ($1\\ \\text{atm}$, $273\\ \\text{K}$), $1\\ \\text{mol}$ of an ideal gas occupies $22.4\\ \\text{L}$: $V = 0.09091 \\times 22.4 = 2.04\\ \\text{L}$."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "1.1-q65",
+      "number": 65,
+      "type": "numeric",
+      "prompt": "A piece of sodium metal reacts completely with water as follows:\n$$2\\,\\text{Na}(s) + 2\\,\\text{H}_2\\text{O}(l) \\rightarrow 2\\,\\text{NaOH}(aq) + \\text{H}_2(g)$$\nThe hydrogen gas generated is collected over water at $25.0^{\\circ}\\text{C}$. The volume of the gas is $246\\ \\text{mL}$ measured at $1.00\\ \\text{atm}$. Calculate the number of grams of sodium used in the reaction. (Vapor pressure of water at $25^{\\circ}\\text{C} = 0.0313\\ \\text{atm}$, $\\text{Na} = 23$.)",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "field": {
+        "label": "Mass of sodium ($m_{\\text{Na}}$)",
+        "unit": "g",
+        "accepted": [
+          0.449,
+          0.448
+        ],
+        "tolerance": 0.02
+      },
+      "answerSummary": "$m(\\text{Na}) = 0.449\\ \\text{g}$",
+      "solutionSteps": [
+        "Subtract the vapor pressure of water to obtain dry $\\text{H}_2$ pressure: $P_{\\text{H}_2} = P_{\\text{total}} - P_{\\text{H}_2\\text{O}} = 1.00 - 0.0313 = 0.9687\\ \\text{atm}$.",
+        "Convert units: $V = 246\\ \\text{mL} = 0.246\\ \\text{L}$, $T = 25.0 + 273 = 298\\ \\text{K}$.",
+        "Calculate moles of $\\text{H}_2$: $n(\\text{H}_2) = \\frac{P_{\\text{H}_2} V}{RT} = \\frac{0.9687 \\times 0.246}{0.082 \\times 298} = 9.752 \\times 10^{-3}\\ \\text{mol}$.",
+        "From the balanced equation ($2\\ \\text{mol Na} : 1\\ \\text{mol H}_2$): $n(\\text{Na}) = 2 \\times 9.752 \\times 10^{-3} = 0.01950\\ \\text{mol}$.",
+        "Mass of sodium: $m(\\text{Na}) = 0.01950 \\times 23 = 0.449\\ \\text{g}$."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
     }
   ]
 };
@@ -3359,7 +3487,7 @@ window.CHEM_DATA.lessons["1.3"] = {
   "chapterTitle": "Gaseous State & Work",
   "title": "The Critical State & Liquefaction of Gases",
   "shortTitle": "Critical State & Liquefaction",
-  "questionCount": 3,
+  "questionCount": 5,
   "explanation": {
     "overview": "Liquefying a gas requires bringing molecules close enough and slow enough for intermolecular attractions to bind them into a liquid. No amount of pressure can liquefy a gas above its critical temperature ($T_c$), so industrial liquefaction relies on Joule–Thomson throttling cooling repeated inside the Linde process.",
     "readingTime": "6 min",
@@ -3587,6 +3715,83 @@ window.CHEM_DATA.lessons["1.3"] = {
       "correctOption": "a",
       "fundamental": true,
       "fundamentalTag": "Comparing Tc for liquefaction"
+    },
+    {
+      "id": "1.3-q4",
+      "number": 4,
+      "type": "mcq",
+      "prompt": "Seema visited a natural gas compression unit and found that the gas can be liquefied under specific conditions of temperature and pressure. While sharing her experience with friends, she got confused. Help her identify the correct set of conditions:",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "options": [
+        {
+          "key": "a",
+          "label": "Temperature below freezing point, high pressure"
+        },
+        {
+          "key": "b",
+          "label": "Temperature above critical point, high pressure"
+        },
+        {
+          "key": "c",
+          "label": "Temperature below inversion point, low pressure"
+        },
+        {
+          "key": "d",
+          "label": "Temperature below critical point, high pressure"
+        }
+      ],
+      "correctOption": "d",
+      "answerSummary": "(d) Temperature below critical point, high pressure",
+      "solutionSteps": [
+        "A gas can only be liquefied by compression when its temperature is cooled below its critical temperature ($T < T_c$).",
+        "Once $T < T_c$, applying high pressure brings molecules close enough for intermolecular attractions to condense the gas into a liquid.",
+        "Above $T_c$ (option b), no amount of pressure can liquefy the gas; low pressure (option c) favors the vapor phase."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "1.3-q5",
+      "number": 5,
+      "type": "mcq",
+      "fundamental": true,
+      "fundamentalTag": "Liquefaction from numerical Tc & Pc",
+      "prompt": "The critical temperature and pressure of a gas are $340\\ \\text{K}$ and $42\\ \\text{atm}$, respectively. The gas can be liquefied at:",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "options": [
+        {
+          "key": "a",
+          "label": "$340\\ \\text{K}$ and $45\\ \\text{atm}$"
+        },
+        {
+          "key": "b",
+          "label": "$340\\ \\text{K}$ and $40\\ \\text{atm}$"
+        },
+        {
+          "key": "c",
+          "label": "$350\\ \\text{K}$ and $100\\ \\text{atm}$"
+        },
+        {
+          "key": "d",
+          "label": "$320\\ \\text{K}$ and $42\\ \\text{atm}$"
+        }
+      ],
+      "correctOption": "d",
+      "answerSummary": "(d) $320\\ \\text{K}$ and $42\\ \\text{atm}$",
+      "solutionSteps": [
+        "To condense a gas into a distinct liquid phase, the temperature must be below the critical temperature ($T < T_c = 340\\ \\text{K}$) and the pressure must be at least the vapor pressure at that temperature.",
+        "At $350\\ \\text{K}$ (option c), $T > T_c$, so liquefaction is impossible at any pressure.",
+        "At $340\\ \\text{K}$ and $40\\ \\text{atm}$ (option b), $P < P_c$ at $T_c$, so it remains a gas. At $340\\ \\text{K}$ and $45\\ \\text{atm}$ (option a), $T = T_c$ and $P > P_c$ places it at the supercritical boundary rather than a distinct liquid.",
+        "At $320\\ \\text{K}$ ($< 340\\ \\text{K}$), the vapor pressure is lower than $P_c = 42\\ \\text{atm}$, so applying $42\\ \\text{atm}$ clearly liquefies the gas — option (d)."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
     }
   ]
 };
@@ -3597,7 +3802,7 @@ window.CHEM_DATA.lessons["1.4"] = {
   "chapterTitle": "Gaseous State & Work",
   "title": "Reversible & Irreversible Work",
   "shortTitle": "Reversible & Irreversible Work",
-  "questionCount": 24,
+  "questionCount": 26,
   "explanation": {
     "overview": "When a gas expands or is compressed against an external pressure, it exchanges mechanical pressure–volume work ($W = P\\,\\Delta V$). Because work equals the area under the process path on a $P$–$V$ diagram, a gradual reversible expansion yields the maximum possible work while a sudden single-step irreversible expansion yields the minimum work—and the reverse holds when compressing a gas.",
     "readingTime": "12 min",
@@ -4800,6 +5005,77 @@ window.CHEM_DATA.lessons["1.4"] = {
       "correctOption": "d",
       "fundamental": true,
       "fundamentalTag": "Internal energy vs work path"
+    },
+    {
+      "id": "1.4-q25",
+      "number": 25,
+      "type": "multipart",
+      "prompt": "As shown in the figure, the pressure ($P$) decreases along the path $A \\rightarrow B$ and the gas expands along $B \\rightarrow C$. Calculate the work done by the gas at constant temperature (in $\\text{J}$), and state whether the calculated work is the maximum or minimum work.",
+      "promptTable": null,
+      "diagram": "diagrams/pv-assign1-q1.svg",
+      "diagramCaption": "Stepped $P$–$V$ expansion path $A(10\\ \\text{atm}, 4\\ \\text{L}) \\rightarrow B(5\\ \\text{atm}, 4\\ \\text{L}) \\rightarrow C(5\\ \\text{atm}, 8\\ \\text{L})$.",
+      "fields": [
+        {
+          "id": "work",
+          "label": "Work done ($W$)",
+          "unit": "J",
+          "inputType": "numeric",
+          "accepted": [
+            2026.5,
+            2027.8,
+            2026
+          ],
+          "tolerance": 0.02
+        },
+        {
+          "id": "kind",
+          "label": "Maximum or minimum work?",
+          "inputType": "select",
+          "options": [
+            "Maximum work",
+            "Minimum work"
+          ],
+          "correct": "Minimum work"
+        }
+      ],
+      "answerSummary": "$W = 2{,}026.5\\ \\text{J}$ — Minimum work (single-step irreversible expansion)",
+      "solutionSteps": [
+        "Along $A \\rightarrow B$, volume is constant ($V = 4\\ \\text{L}$), so $W_{AB} = 0$.",
+        "Along $B \\rightarrow C$, the gas expands against a constant final external pressure $P_f = 5\\ \\text{atm}$ from $4\\ \\text{L}$ to $8\\ \\text{L}$:",
+        "$W_{\\text{irr}} = P_f (V_f - V_i) = 5\\ \\text{atm} \\times (8 - 4)\\ \\text{L} = 20\\ \\text{atm}\\cdot\\text{L}$.",
+        "Convert to Joules ($1\\ \\text{atm}\\cdot\\text{L} = 101.325\\ \\text{J}$): $W = 20 \\times 101.325 = 2{,}026.5\\ \\text{J}$.",
+        "Because this is a single-step irreversible expansion (rectangular area under $B \\rightarrow C$, smaller than the area under the reversible isotherm curve $A \\rightarrow C$), it is the minimum work."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "1.4-q26",
+      "number": 26,
+      "type": "numeric",
+      "prompt": "Calculate the maximum work done when $5\\ \\text{mol}$ of an ideal gas at $293\\ \\text{K}$ is expanded isothermally from an initial pressure of $0.4\\ \\text{kPa}$ to a final pressure of $0.1\\ \\text{kPa}$.",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "field": {
+        "label": "Maximum work ($W_{\\text{rev}}$)",
+        "unit": "J",
+        "accepted": [
+          16866,
+          16885
+        ],
+        "tolerance": 0.02
+      },
+      "answerSummary": "$W_{\\text{rev}} = 16{,}866\\ \\text{J}$ ($16.87\\ \\text{kJ}$)",
+      "solutionSteps": [
+        "Maximum work in an isothermal expansion is the reversible work: $W_{\\text{rev}} = 2.3\\,nRT\\log\\left(\\frac{P_1}{P_2}\\right)$.",
+        "Substitute $n = 5\\ \\text{mol}$, $R = 8.314\\ \\text{J/(mol}\\cdot\\text{K)}$, $T = 293\\ \\text{K}$, $P_1 = 0.4\\ \\text{kPa}$, and $P_2 = 0.1\\ \\text{kPa}$:",
+        "$W_{\\text{rev}} = 2.3 \\times 5 \\times 8.314 \\times 293 \\times \\log\\left(\\frac{0.4}{0.1}\\right) = 28{,}014 \\times \\log(4) = 16{,}866\\ \\text{J}$ (using $\\ln(4)$ gives $16{,}885\\ \\text{J}$)."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
     }
   ]
 };

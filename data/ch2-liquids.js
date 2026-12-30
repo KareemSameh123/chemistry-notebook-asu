@@ -7,7 +7,7 @@ window.CHEM_DATA.lessons["2.1"] = {
   "chapterTitle": "Liquid State & Phase Diagrams",
   "title": "General Properties of Liquids & Clausius–Clapeyron Equation",
   "shortTitle": "Liquids & Clausius–Clapeyron",
-  "questionCount": 34,
+  "questionCount": 35,
   "explanation": {
     "overview": "Liquids sit between the ordered rigidity of solids and the complete freedom of gases. This lesson explains how surface molecules escape into vapour, how equilibrium vapour pressure sets the boiling point of any liquid, and how the Clapeyron and Clausius–Clapeyron equations let you calculate vapour pressures, boiling temperatures, and heats of vaporization quantitatively.",
     "readingTime": "10 min",
@@ -1541,6 +1541,51 @@ window.CHEM_DATA.lessons["2.1"] = {
       "solutionTable": null,
       "solutionDiagram": null,
       "solutionDiagramCaption": null
+    },
+    {
+      "id": "2.1-q35",
+      "number": 35,
+      "type": "multipart",
+      "prompt": "The molar heat of fusion of benzene ($\\text{C}_6\\text{H}_6$) is $9.92\\ \\text{kJ/mol}$, and its molar heat of vaporization is $30.7\\ \\text{kJ/mol}$. Calculate:\n(a) The amount of heat involved in melting $8.25\\ \\text{g}$ of benzene at its normal melting point.\n(b) The amount of heat involved in condensing $8.25\\ \\text{g}$ of benzene at its normal boiling point.\n($\\text{C} = 12$, $\\text{H} = 1$)",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "fields": [
+        {
+          "id": "melt",
+          "label": "(a) Heat for melting",
+          "unit": "kJ",
+          "inputType": "numeric",
+          "accepted": [
+            1.05,
+            1.049
+          ],
+          "tolerance": 0.02
+        },
+        {
+          "id": "condense",
+          "label": "(b) Heat for condensation",
+          "unit": "kJ",
+          "inputType": "numeric",
+          "accepted": [
+            -3.25,
+            -3.247
+          ],
+          "tolerance": 0.02,
+          "ignoreSign": true,
+          "signNote": "Condensation releases heat ($q = -3.25\\text{ kJ}$); $+3.25\\text{ kJ}$ is also accepted as the magnitude released."
+        }
+      ],
+      "answerSummary": "(a) $+1.05\\ \\text{kJ}$ absorbed; (b) $-3.25\\ \\text{kJ}$ ($3.25\\ \\text{kJ}$ released)",
+      "solutionSteps": [
+        "Molar mass of benzene ($\\text{C}_6\\text{H}_6$): $M = 6(12) + 6(1) = 78\\ \\text{g/mol}$.",
+        "Number of moles: $n = \\frac{8.25}{78} = 0.1058\\ \\text{mol}$.",
+        "(a) Melting is endothermic: $q_{\\text{melt}} = +n \\cdot \\Delta H_{\\text{fus}} = 0.1058 \\times 9.92 = +1.05\\ \\text{kJ}$.",
+        "(b) Condensation is the reverse of vaporization (exothermic, $\\Delta H_{\\text{cond}} = -\\Delta H_{\\text{vap}}$): $q_{\\text{cond}} = -0.1058 \\times 30.7 = -3.25\\ \\text{kJ}$ ($3.25\\ \\text{kJ}$ released)."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
     }
   ]
 };
@@ -1551,7 +1596,7 @@ window.CHEM_DATA.lessons["2.2"] = {
   "chapterTitle": "Liquid State & Phase Diagrams",
   "title": "Phase Diagrams",
   "shortTitle": "Phase Diagrams",
-  "questionCount": 19,
+  "questionCount": 20,
   "explanation": {
     "overview": "A phase diagram is a pressure–temperature ($P\\text{–}T$) map that tells you at a glance whether a pure substance exists as a solid, liquid, or gas under any condition. In this lesson you will combine the three equilibrium curves, use the density rule to predict how pressure shifts the melting point, compare $\\text{H}_2\\text{O}$, $\\text{I}_2$, and $\\text{CO}_2$, and interpret multi-triple-point systems like helium and carbon.",
     "readingTime": "8 min",
@@ -1811,19 +1856,21 @@ window.CHEM_DATA.lessons["2.2"] = {
       "id": "2.2-q4",
       "number": 4,
       "type": "selfcheck",
-      "prompt": "Helium has two liquid phases, He I and He II, as shown. Answer:\n(a) Maximum $T$ at which He II can exist?\n(b) Minimum $P$ at which solid helium can exist?\n(c) Normal boiling point of He I?\n(d) Can solid helium sublime?\n(e) How many triple points are there?\n(f) Phases and states at each triple point?",
+      "prompt": "Helium has two liquid phases, He I and He II, as shown. Answer:\n(a) Maximum $T$ at which He II can exist?\n(b) Minimum $P$ at which solid helium can exist?\n(c) Normal boiling point of He I?\n(d) Can solid helium sublime?\n(e) How many triple points are there?\n(f) Phases and states at each triple point?\n(g) What is the name of the upper endpoint of the liquid He I–vapour curve (point Z), and how many phases and states exist there?\n(h) How can you obtain solid helium from liquid helium I?",
       "promptTable": null,
       "diagram": "diagrams/image21.png",
       "diagramCaption": "Phase diagram of Helium showing Solid, Liquid He I, Liquid He II, and Vapour regions.",
       "selfCheckHint": "Read the temperature and pressure axes carefully, check whether the Solid region borders Vapour, and remember to count BOTH phases and states at each triple point!",
-      "answerSummary": "(a) $2.5\\ \\text{K}$; (b) $10\\ \\text{atm}$; (c) $5\\ \\text{K}$; (d) No; (e) Two; (f) Both have 3 phases, 2 states",
+      "answerSummary": "(a) $2.5\\ \\text{K}$; (b) $10\\ \\text{atm}$; (c) $5\\ \\text{K}$; (d) No; (e) Two; (f) Both have 3 phases, 2 states; (g) Critical point (liquid & gas merge into 1 supercritical fluid phase/state); (h) Increase pressure",
       "solutionSteps": [
         "(a) Maximum temperature of He II $\\approx 2.2\\text{–}2.5\\ \\text{K}$ (course diagram reads $2.5\\ \\text{K}$).",
         "(b) Minimum pressure for solid helium $\\approx 10\\ \\text{atm}$ on the schematic diagram scale (experimental helium is $\\approx 25\\ \\text{atm}$).",
         "(c) Normal boiling point of He I (at $P = 1\\ \\text{atm}$) $\\approx 5\\ \\text{K}$.",
         "(d) No — solid helium does not share a boundary curve with the vapour phase.",
         "(e) Two triple points.",
-        "(f) Triple Point 1: (Liquid He I, Liquid He II, Vapour) $= 3$ phases, $2$ states (liquid, gas). Triple Point 2: (Liquid He I, Liquid He II, Solid) $= 3$ phases, $2$ states (liquid, solid)."
+        "(f) Triple Point 1: (Liquid He I, Liquid He II, Vapour) $= 3$ phases, $2$ states (liquid, gas). Triple Point 2: (Liquid He I, Liquid He II, Solid) $= 3$ phases, $2$ states (liquid, solid).",
+        "(g) The upper endpoint of the liquid He I–vapour curve (point Z) is the critical point ($T_c \\approx 5.2\\ \\text{K}$). At/beyond the critical point, liquid and gas become indistinguishable and merge into a single supercritical fluid ($1$ phase, $1$ state; note that it terminates the $2$-phase liquid–gas equilibrium curve).",
+        "(h) Increase the pressure at constant temperature (moving vertically upward from the Liquid He I region into the Solid Helium region above $10\\ \\text{atm}$ on the schematic / $\\approx 25\\ \\text{atm}$ experimentally)."
       ],
       "solutionTable": null,
       "solutionDiagram": null,
@@ -2344,6 +2391,44 @@ window.CHEM_DATA.lessons["2.2"] = {
       "solutionSteps": [
         "Source: chemistry week 4 engineed.pdf (p. 2, Quiz 1 Q1).",
         "Since $\\text{CO}_2$ has no liquid region at $1\\text{ atm}$, its triple point pressure must lie above $1\\text{ atm}$ ($5.1\\text{ atm}$), whereas water's triple point lies below $1\\text{ atm}$ ($0.00611\\text{ atm}$)."
+      ],
+      "solutionTable": null,
+      "solutionDiagram": null,
+      "solutionDiagramCaption": null
+    },
+    {
+      "id": "2.2-q20",
+      "number": 20,
+      "type": "mcq",
+      "fundamental": true,
+      "fundamentalTag": "Triple point: 3 phases vs states",
+      "prompt": "A triple point in a phase diagram represents equilibrium between:",
+      "promptTable": null,
+      "diagram": null,
+      "diagramCaption": null,
+      "options": [
+        {
+          "key": "a",
+          "label": "$2$ states"
+        },
+        {
+          "key": "b",
+          "label": "$2$ phases"
+        },
+        {
+          "key": "c",
+          "label": "$3$ states"
+        },
+        {
+          "key": "d",
+          "label": "$3$ phases"
+        }
+      ],
+      "correctOption": "d",
+      "answerSummary": "(d) $3$ phases",
+      "solutionSteps": [
+        "A triple point is always the intersection of three phase-boundary curves, meaning $3$ distinct phases coexist in equilibrium.",
+        "Watch the classic exam trap: '3 states' (option c) is NOT always true! Substances with multiple solid allotropes (like Carbon: graphite, diamond, liquid) or two liquid phases (like Helium: He I, He II, solid) have triple points with $3$ phases but only $2$ states of matter."
       ],
       "solutionTable": null,
       "solutionDiagram": null,

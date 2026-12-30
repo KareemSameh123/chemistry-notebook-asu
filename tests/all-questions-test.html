@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>All 417 Questions Grader &amp; KaTeX Exhaustive Test</title>
+  <title>All 433 Questions Grader &amp; KaTeX Exhaustive Test</title>
   <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   <style>
     body { font-family: system-ui, sans-serif; max-width: 900px; margin: 28px auto; padding: 0 20px; background: #fbfbf8; color: #18181b; }
@@ -13,7 +13,7 @@
   </style>
 </head>
 <body>
-  <h1>All 417 Questions — Exhaustive Grader &amp; KaTeX Verification</h1>
+  <h1>All 433 Questions — Exhaustive Grader &amp; KaTeX Verification</h1>
   <div id="summary" class="summary">Running…</div>
   <pre id="details"></pre>
   <div id="katex-sandbox" style="position:absolute;left:-99999px;top:0;width:800px;"></div>
@@ -103,10 +103,13 @@
         }
         if (ok) passedQ++;
 
-        // Verify KaTeX across prompt, options, answerSummary, and solutionSteps
+        // Verify KaTeX across prompt, captions, field labels, options, answerSummary, and solutionSteps
         const strs = [
           q.prompt,
+          q.diagramCaption,
           q.answerSummary,
+          q.field ? q.field.label : null,
+          ...(q.fields || []).map((f) => f.label),
           ...(q.options || []).map((o) => o.label),
           ...(q.solutionSteps || []),
         ];
