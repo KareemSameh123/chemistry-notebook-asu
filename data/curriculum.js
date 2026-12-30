@@ -1,0 +1,163 @@
+/* Curriculum registry (Chapters 1–9, 16 lessons) + Global Formula Sheet */
+window.CHEM_DATA = window.CHEM_DATA || { lessons: {} };
+
+window.CHEM_DATA.chapters = [
+  { number: 1, title: "Gaseous State & Work", shortTitle: "Gases & Work", lessons: ["1.1", "1.2", "1.3", "1.4"] },
+  { number: 2, title: "Liquid State & Phase Diagrams", shortTitle: "Liquids & Phases", lessons: ["2.1", "2.2"] },
+  { number: 3, title: "Alloys", shortTitle: "Alloys", lessons: ["3.1"] },
+  { number: 4, title: "Thermochemistry & Rocket Propellants", shortTitle: "Thermochemistry", lessons: ["4.1", "4.2"] },
+  { number: 5, title: "Thermodynamics", shortTitle: "Thermodynamics", lessons: ["5.1", "5.2"] },
+  { number: 6, title: "Solutions (Solid–Liquid)", shortTitle: "Solutions", lessons: ["6.1"] },
+  { number: 7, title: "Water Treatment & Cement", shortTitle: "Water & Cement", lessons: ["7.1", "7.2"] },
+  { number: 8, title: "Fuel Combustion", shortTitle: "Fuel Combustion", lessons: ["8.1"] },
+  { number: 9, title: "Solids & Cubic Unit Cells", shortTitle: "Solids", lessons: ["9.1"] },
+];
+
+window.CHEM_DATA.formulaSheet = [
+  {
+    id: "constants",
+    shortLabel: "Constants",
+    title: "Constants & Unit Conversions",
+    items: [
+      { label: "Gas constant", content: "$R = 0.082\\ \\text{atm}\\cdot\\text{L}/(\\text{mol}\\cdot\\text{K}) = 8.314\\ \\text{J}/(\\text{mol}\\cdot\\text{K})$" },
+      { label: "Avogadro's number", content: "$N_A = 6.023 \\times 10^{23}\\ \\text{molecules/mol}$" },
+      { label: "Pressure", content: "$1\\ \\text{atm} = 101{,}325\\ \\text{Pa} = 101.3\\ \\text{kPa} = 1.013\\ \\text{bar} = 760\\ \\text{mmHg} = 760\\ \\text{Torr} = 76\\ \\text{cmHg}$" },
+      { label: "Volume", content: "$1\\ \\text{m}^3 = 10^3\\ \\text{L} = 10^3\\ \\text{dm}^3 = 10^6\\ \\text{cm}^3$; $1\\ \\text{L} = 10^3\\ \\text{cm}^3 = 1{,}000\\ \\text{mL}$; $1\\ \\text{gal} = 3.785\\ \\text{L}$" },
+      { label: "Length & amount", content: "$1\\ \\text{pm} = 10^{-12}\\ \\text{m} = 10^{-10}\\ \\text{cm}$; $1\\ \\text{kgmol} = 1{,}000\\ \\text{gmol}$" },
+      { label: "Temperature & logs", content: "$T(\\text{K}) = T(^{\\circ}\\text{C}) + 273$; $\\ln x = 2.3\\log x$" },
+      { label: "STP", content: "$P = 1\\ \\text{atm}$, $T = 273\\ \\text{K}$ ($0^{\\circ}\\text{C}$), $V = 22.4\\ \\text{L/mol}$" },
+      { label: "NTP / standard state", content: "$P = 1\\ \\text{atm}$, $T = 298\\ \\text{K}$ ($25^{\\circ}\\text{C}$)" },
+      { label: "Atomic masses", content: "$\\text{H}=1, \\text{C}=12, \\text{N}=14, \\text{O}=16, \\text{F}=19, \\text{Na}=23, \\text{S}=32, \\text{Cl}=35.5, \\text{K}=39, \\text{Ca}=40, \\text{Fe}=56, \\text{Zn}=65.4, \\text{Ag}=107.9$" },
+      { label: "Water", content: "n.F.P. $= 0^{\\circ}\\text{C}$, n.B.P. $= 100^{\\circ}\\text{C}$, $T_c = 374^{\\circ}\\text{C}$, $\\Delta H_{\\text{vap}} = 40.7\\ \\text{kJ/mol}$, $K_b = 0.52\\ ^{\\circ}\\text{C}\\cdot\\text{kg/mol}$, $K_f = -1.86\\ ^{\\circ}\\text{C}\\cdot\\text{kg/mol}$" },
+      { label: "Triple points", content: "$\\text{H}_2\\text{O}$: $0.00611\\ \\text{atm}, 0.0075^{\\circ}\\text{C}$; $\\text{CO}_2$: $5.1\\ \\text{atm}, -57^{\\circ}\\text{C}$" },
+      { label: "Standard heats of formation", content: "$\\Delta H_f^{\\circ}$ (kJ/mol): $\\text{CO}_2=-393.5$, $\\text{H}_2\\text{O}(l)=-285.8$, $\\text{H}_2\\text{O}(g)=-241.8$; elements $=0$" },
+      { label: "Air by mass", content: "$23\\%\\ \\text{O}_2$ & $77\\%\\ \\text{N}_2$, or $20\\%\\ \\text{O}_2$ & $80\\%\\ \\text{N}_2$ (use the one given)" },
+    ],
+  },
+  {
+    id: "ch1",
+    shortLabel: "Ch 1",
+    title: "Chapter 1 — Gases & Work",
+    items: [
+      { label: "Moles & density", content: "$n = \\frac{m}{M}$, $\\quad d = \\frac{m}{V} = \\frac{PM}{RT}$" },
+      { label: "Boyle ($T, n$ const)", content: "$P_1 V_1 = P_2 V_2$" },
+      { label: "Charles ($P, n$ const)", content: "$\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$" },
+      { label: "Gay-Lussac ($V, n$ const)", content: "$\\frac{P_1}{T_1} = \\frac{P_2}{T_2}$" },
+      { label: "Avogadro ($T, P$ const)", content: "$\\frac{V_1}{n_1} = \\frac{V_2}{n_2}$" },
+      { label: "Combined & ideal gas law", content: "$\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}$, $\\quad PV = nRT$" },
+      { label: "Number of molecules", content: "$N = n \\times N_A$" },
+      { label: "Gas over water", content: "$P_{\\text{gas}} = P_{\\text{barometric}} - P_{\\text{vapour}}$" },
+      { label: "Dalton's law", content: "$P_t = P_A + P_B + P_C$, $\\quad X_A = \\frac{n_A}{n_t} = \\frac{P_A}{P_t}$, $\\quad P_A = X_A P_t$" },
+      { label: "Critical temperature", content: "$T_c$ is the highest temperature at which a gas can be liquefied by pressure." },
+      { label: "Reversible work", content: "$W_{\\text{rev}} = 2.3\\,nRT\\log\\left(\\frac{V_2}{V_1}\\right) = 2.3\\,nRT\\log\\left(\\frac{P_1}{P_2}\\right)$" },
+      { label: "Irreversible work", content: "$W_{\\text{irr}} = P_f (V_f - V_i) = nRT\\left(1 - \\frac{P_f}{P_i}\\right)$" },
+      { label: "Max/min & keywords", content: "Expansion: $W_{\\text{rev}}$ is max; compression: $W_{\\text{rev}}$ is min. Explosion/leak/broken valve: use $W_{\\text{irr}}$ with $P_f = 1\\ \\text{atm}$." },
+    ],
+  },
+  {
+    id: "ch2",
+    shortLabel: "Ch 2",
+    title: "Chapter 2 — Liquids & Phase Diagrams",
+    items: [
+      { label: "Clapeyron", content: "$\\frac{dP}{dT} = \\frac{L}{T\\cdot\\Delta V}$" },
+      { label: "Clausius–Clapeyron", content: "$\\log\\left(\\frac{P_2}{P_1}\\right) = \\left[\\frac{\\Delta H}{2.3\\,R}\\right]\\left[\\frac{T_2 - T_1}{T_1 T_2}\\right]$ ($\\Delta H$ in J/mol, $R=8.314$, $T$ in K)" },
+      { label: "Boiling & V.P.", content: "Boiling starts when $\\text{V.P.} = P_{\\text{ext}}$; $\\text{B.P.} \\propto \\frac{1}{\\text{V.P.}}$" },
+      { label: "Sign of $dP/dT$", content: "Positive for all changes except ice $\\rightleftharpoons$ water, where it is negative (slants left)." },
+      { label: "Pressure rule & phases", content: "Higher $P$ shifts matter to the denser phase. Area = 1 phase, curve = 2 phases, triple point = 3 phases." },
+    ],
+  },
+  {
+    id: "ch3",
+    shortLabel: "Ch 3",
+    title: "Chapter 3 — Alloys",
+    items: [
+      { label: "Solid solution", content: "Soluble in both liquid and solid states (e.g. Cu–Ni, Si–Ge)." },
+      { label: "Eutectic alloy", content: "Soluble in liquid, insoluble in solid (e.g. Cd–Bi, Pb–Sb). Eutectic point: 2 states, 3 phases, lowest F.P." },
+      { label: "Intermetallic alloy", content: "Metals react to form a compound with a sharp melting peak (e.g. $\\text{Mg}_2\\text{Ge}$)." },
+    ],
+  },
+  {
+    id: "ch4",
+    shortLabel: "Ch 4",
+    title: "Chapter 4 — Thermochemistry",
+    items: [
+      { label: "Heat of reaction", content: "$\\Delta H_{\\text{rxn}} = \\Sigma\\Delta H_f^{\\circ}(\\text{Products}) - \\Sigma\\Delta H_f^{\\circ}(\\text{Reactants})$" },
+      { label: "Signs & moles", content: "$\\Delta H < 0$ exothermic, $\\Delta H > 0$ endothermic; $q = n \\times \\Delta H$" },
+      { label: "Hydrocarbon combustion", content: "$\\text{C}_x\\text{H}_y + \\left(x + \\frac{y}{4}\\right)\\text{O}_2 \\rightarrow x\\,\\text{CO}_2 + \\frac{y}{2}\\,\\text{H}_2\\text{O}$" },
+      { label: "Hess's law", content: "Reverse equation: flip sign of $\\Delta H$. Multiply equation: multiply $\\Delta H$." },
+      { label: "Specific impulse", content: "$\\text{Specific Impulse} = \\frac{|\\Delta H_{\\text{rxn}}|}{\\text{Total Volume of Propellant (cm}^3\\text{)}}$" },
+    ],
+  },
+  {
+    id: "ch5",
+    shortLabel: "Ch 5",
+    title: "Chapter 5 — Thermodynamics",
+    items: [
+      { label: "First law", content: "$\\Delta E = q - w$ ($q$ +ve absorbed; $w$ +ve done BY system)" },
+      { label: "Special cases", content: "Const $V$: $w=0 \\Rightarrow \\Delta E = q_v$. Const $P$: $\\Delta H = \\Delta E + P\\Delta V = q_p$. Gases: $\\Delta H = \\Delta E + \\Delta n\\,RT$." },
+      { label: "Isothermal / vacuum / adiabatic", content: "Isothermal ideal gas: $\\Delta E = 0 \\Rightarrow q=w$. Vacuum: $w=0 \\Rightarrow \\Delta E = q$. Adiabatic: $q=0$." },
+      { label: "Total entropy", content: "$\\Delta S_T = \\Delta S_{\\text{sys}} + \\Delta S_{\\text{surr}}$, $\\quad \\Delta S_{\\text{surr}} = -\\frac{\\Delta H_{\\text{sys}}}{T}$" },
+      { label: "Gibbs free energy", content: "$\\Delta G = \\Delta H - T\\Delta S_{\\text{sys}} = -T\\Delta S_T$" },
+      { label: "Spontaneity", content: "Spontaneous: $\\Delta G < 0$, $\\Delta S_T > 0$. Equilibrium: $\\Delta G = 0$, $\\Delta S_T = 0$." },
+      { label: "Equilibrium & $K_p$", content: "$T_{\\text{eq}} = \\frac{\\Delta H}{\\Delta S_{\\text{sys}}}$; $\\Delta G = \\Delta G^{\\circ} + 2.3\\,RT\\log Q$; $\\Delta G^{\\circ} = -2.3\\,RT\\log K_p$" },
+      { label: "Third law", content: "$S = 0$ for a perfect crystal at $0\\ \\text{K}$. Elements at $298\\ \\text{K}$ have $S^{\\circ} \\neq 0$." },
+    ],
+  },
+  {
+    id: "ch6",
+    shortLabel: "Ch 6",
+    title: "Chapter 6 — Solutions (A = Solvent, B = Solute)",
+    items: [
+      { label: "Molality & molarity", content: "$m = \\frac{\\text{moles of solute}}{\\text{kg of solvent}} = \\frac{W_s}{M_s}\\times\\frac{1000}{W_L}$; $M = \\frac{n}{V(\\text{L})}$" },
+      { label: "Vapour pressure lowering", content: "$P_t = X_A P_A^{\\circ}$; $\\Delta P = P_A^{\\circ} - P_t = X_B P_A^{\\circ}$; $X_B = \\frac{i\\,n_B}{n_A + i\\,n_B}$" },
+      { label: "Boiling & freezing", content: "$\\Delta t_b = i K_b m$; $\\Delta t_f = i K_f m$ ($K_f < 0$)" },
+      { label: "Osmotic pressure", content: "$\\Pi = iMRT$ (reverse osmosis needs $P_{\\text{ext}} > \\Pi$)" },
+      { label: "Van't Hoff factor $i$", content: "Non-electrolyte $=1$, $\\text{NaCl}=2$, $\\text{CaCl}_2=3$, $\\text{CrCl}_3=4$, $\\text{Al}_2(\\text{SO}_4)_3=5$" },
+    ],
+  },
+  {
+    id: "ch7",
+    shortLabel: "Ch 7",
+    title: "Chapter 7 — Water & Cement",
+    items: [
+      { label: "Hardness (EDTA)", content: "$\\text{ppm CaCO}_3 = \\frac{M_{\\text{EDTA}} V_{\\text{EDTA}} \\times 100 \\times 1000}{V_{\\text{sample}}} = \\frac{N_{\\text{EDTA}} V_{\\text{EDTA}} \\times 50 \\times 1000}{V_{\\text{sample}}}$" },
+      { label: "Alkalinity", content: "$\\text{ppm CaCO}_3 = \\frac{N_{\\text{acid}} V_{\\text{acid}} \\times 50 \\times 1000}{V_{\\text{sample}}}$" },
+      { label: "Cement clinker", content: "$\\text{C}_3\\text{S} = 3\\text{CaO}\\cdot\\text{SiO}_2$; $\\text{C}_2\\text{S} = 2\\text{CaO}\\cdot\\text{SiO}_2$; $\\text{C}_3\\text{A} = 3\\text{CaO}\\cdot\\text{Al}_2\\text{O}_3$; $\\text{C}_4\\text{AF} = 4\\text{CaO}\\cdot\\text{Al}_2\\text{O}_3\\cdot\\text{Fe}_2\\text{O}_3$; $\\text{M} = \\text{MgO}$" },
+    ],
+    tables: [
+      {
+        title: "Water Alkalinity (Phenolphthalein P & Methyl Orange / Total T)",
+        headers: ["Relation between P & T", "Alkalinity due to", "Ion formulas (ppm as CaCO₃)"],
+        rows: [
+          ["$P = 0$", "$T = \\text{HCO}_3^-$", "$\\text{HCO}_3^- = T$"],
+          ["$P = \\frac{1}{2}T$", "$T = \\text{CO}_3^{2-}$", "$\\text{CO}_3^{2-} = 2P = T$"],
+          ["$P = T$", "$T = \\text{OH}^-$", "$\\text{OH}^- = T$"],
+          ["$P < \\frac{1}{2}T$", "$T = \\text{CO}_3^{2-} + \\text{HCO}_3^-$", "$\\text{CO}_3^{2-} = 2P$, $\\text{HCO}_3^- = T - 2P$"],
+          ["$P > \\frac{1}{2}T$", "$T = \\text{OH}^- + \\text{CO}_3^{2-}$", "$\\text{OH}^- = 2P - T$, $\\text{CO}_3^{2-} = 2(T - P)$"],
+        ],
+      },
+    ],
+  },
+  {
+    id: "ch8",
+    shortLabel: "Ch 8",
+    title: "Chapter 8 — Fuel Combustion",
+    items: [
+      { label: "$\\text{O}_2$ required", content: "$\\text{mass of fuel}\\times\\left(\\text{C}\\times\\frac{8}{3} + \\text{H}\\times 8 + \\text{S}\\times 1 - \\text{O}\\right)$" },
+      { label: "Theoretical & actual air", content: "$\\text{Theo. air} = \\text{O}_2\\times\\frac{100}{23}$ (or $\\frac{100}{20}$); $\\text{Actual air} = (1+x)\\times\\text{Theo. air}$" },
+      { label: "Excess $\\text{O}_2$ & $\\text{N}_2$", content: "$\\text{Excess O}_2 = x \\times \\text{O}_{2,\\text{req}}$; $\\text{N}_2 = \\text{Actual air}\\times\\frac{77}{100} + \\text{N}_{2,\\text{fuel}}$" },
+      { label: "Dry products", content: "$\\text{CO}_2 = \\text{C}\\times\\frac{44}{12} + \\text{CO}_{2,\\text{fuel}}$; $\\text{SO}_2 = \\text{S}\\times\\frac{64}{32}$. Omit $\\text{H}_2\\text{O}$ and ash." },
+    ],
+  },
+  {
+    id: "ch9",
+    shortLabel: "Ch 9",
+    title: "Chapter 9 — Solids & Unit Cells",
+    items: [
+      { label: "Simple Cubic (SC)", content: "$Z=1$, $a=2r$, APF $=52\\%$ (empty $48\\%$)" },
+      { label: "Body-Centred (BCC)", content: "$Z=2$, $a\\sqrt{3}=4r$, APF $=68\\%$ (empty $32\\%$)" },
+      { label: "Face-Centred (FCC)", content: "$Z=4$, $a\\sqrt{2}=4r$, APF $=74\\%$ (empty $26\\%$)" },
+      { label: "Density & molar volume", content: "$d = Z\\cdot\\frac{M}{N_A\\cdot a^3}$ ($a$ in cm; $1\\ \\text{pm}=10^{-10}\\ \\text{cm}$); $Z = a^3\\times\\frac{N_A}{M/d}$" },
+    ],
+  },
+];

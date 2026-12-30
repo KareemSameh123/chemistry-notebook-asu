@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChemGrader Unit Tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 32px auto; padding: 0 20px; background: #fbfbf8; color: #18181b; }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    .summary { font-family: monospace; font-size: 14px; padding: 10px 14px; border-radius: 8px; margin-bottom: 18px; }
+    .summary.pass { background: #f0fdf4; border: 1px solid #86efac; color: #15803d; }
+    .summary.fail { background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; }
+    .case { font-family: monospace; font-size: 13px; padding: 6px 10px; border-bottom: 1px solid #e4e4e7; display: flex; justify-content: space-between; }
+    .case.ok { color: #15803d; }
+    .case.bad { color: #b91c1c; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>ChemGrader Unit Test Suite</h1>
+  <div id="summary" class="summary">Running…</div>
+  <div id="results"></div>
+  <script src="../js/grader.js"></script>
+  <script>
+    const G = window.ChemGrader;
+    const tests = [];
+    function test(name, fn) {
+      try {
+        const ok = fn();
+        tests.push({ name, ok: Boolean(ok), err: ok ? "" : "assertion returned false" });
+      } catch (e) {
+        tests.push({ name, ok: false, err: e.message });
+      }
+    }
+
+    // ±2% rounding tolerance boundaries
+    test("Exact match passes", () => G.checkNumeric("0.765", { accepted: [0.765], unit: "atm" }).correct);
+    test("1.9% high passes", () => G.checkNumeric(String(0.765 * 1.019), { accepted: [0.765], unit: "atm" }).correct);
+    test("1.9% low passes", () => G.checkNumeric(String(0.765 * 0.981), { accepted: [0.765], unit: "atm" }).correct);
+    test("2.5% high fails", () => !G.checkNumeric(String(0.765 * 1.025), { accepted: [0.765], unit: "atm" }).correct);
+    test("2.5% low fails", () => !G.checkNumeric(String(0.765 * 0.975), { accepted: [0.765], unit: "atm" }).correct);
+
+    // Zero target edge case
+    test("Zero target accepts 0", () => G.checkNumeric("0", { accepted: [0], unit: "J" }).correct);
+    test("Zero target rejects 5", () => !G.checkNumeric("5", { accepted: [0], unit: "J" }).correct);
+
+    // Scientific notation variants
+    test("Sci notation e-syntax 5.8e11", () => G.checkNumeric("5.8e11", { accepted: [5.8e11] }).correct);
+    test("Sci notation 5.8 x 10^11", () => G.checkNumeric("5.8 x 10^11", { accepted: [5.8e11] }).correct);
+    test("Sci notation 5.8×10¹¹", () => G.checkNumeric("5.8×10¹¹", { accepted: [5.8e11] }).correct);
+    test("Sci notation 4.5 × 10^-9", () => G.checkNumeric("4.5 × 10^-9", { accepted: [4.5e-9], unit: "atm" }).correct);
+    test("Pure power 10^-7", () => G.checkNumeric("10^-7", { accepted: [1e-7] }).correct);
+
+    // Formatting tolerance
+    test("Commas stripped: 204,880.7", () => G.checkNumeric("204,880.7 J", { accepted: [204880.7], unit: "J" }).correct);
+    test("Unicode minus −141.09", () => G.checkNumeric("−141.09", { accepted: [-141.09], unit: "kJ" }).correct);
+    test("Fraction 3/2 == 1.5", () => G.checkNumeric("3/2", { accepted: [1.5] }).correct);
+    test("Leading variable P = 0.765 atm", () => G.checkNumeric("P = 0.765 atm", { accepted: [0.765], unit: "atm" }).correct);
+    test("Percent sign stripped: 31.5%", () => G.checkNumeric("31.5%", { accepted: [31.5], unit: "%" }).correct);
+
+    // Unit prefix conversion
+    test("29.35 kJ/mol accepted for 29353.67 J/mol", () => G.checkNumeric("29.35 kJ", { accepted: [29353.67], unit: "J/mol" }).correct);
+    test("193 mL accepted for 0.193 L", () => G.checkNumeric("193 mL", { accepted: [0.193], unit: "L" }).correct);
+    test("0.193 L accepted for 193 mL", () => G.checkNumeric("0.193 L", { accepted: [193], unit: "mL" }).correct);
+
+    // Source rounding variants
+    test("Source rounding variant 2.082 accepted for [2.18, 2.082]", () => G.checkNumeric("2.082", { accepted: [2.18, 2.082], unit: "g" }).correct);
+    test("Primary variant 2.18 accepted for [2.18, 2.082]", () => G.checkNumeric("2.18", { accepted: [2.18, 2.082], unit: "g" }).correct);
+
+    // ignoreSign for exothermic heat evolved
+    test("ignoreSign accepts positive magnitude with note", () => {
+      const r = G.checkNumeric("141.09", { accepted: [-141.09], unit: "kJ", ignoreSign: true, signNote: "Exothermic is negative" });
+      return r.correct && r.signNote.includes("negative");
+    });
+    test("Strict sign rejects opposite sign when ignoreSign is false", () => !G.checkNumeric("141.09", { accepted: [-141.09], unit: "kJ", ignoreSign: false }).correct);
+
+    // Invalid / empty inputs
+    test("Empty input returns empty=true, correct=false", () => {
+      const r = G.checkNumeric("   ", { accepted: [5] });
+      return !r.correct && r.empty;
+    });
+    test("Non-numeric input returns invalid=true, correct=false", () => {
+      const r = G.checkNumeric("abc", { accepted: [5] });
+      return !r.correct && r.invalid;
+    });
+
+    // MCQ
+    test("MCQ correct option", () => G.gradeQuestion({ type: "mcq", correctOption: "d" }, "d").correct);
+    test("MCQ wrong option", () => !G.gradeQuestion({ type: "mcq", correctOption: "d" }, "a").correct);
+
+    // Multipart partial grading
+    test("Multipart flags individual wrong field", () => {
+      const q = {
+        type: "multipart",
+        fields: [
+          { id: "air", label: "Actual air", unit: "kg", inputType: "numeric", accepted: [20.8], tolerance: 0.02 },
+          { id: "dir", label: "Slant", inputType: "select", options: ["Left", "Right"], correct: "Right" },
+        ],
+      };
+      const r = G.gradeQuestion(q, { air: "20.7", dir: "Left" });
+      return !r.correct && r.fieldResults.air.correct && !r.fieldResults.dir.correct;
+    });
+    test("Multipart all correct passes", () => {
+      const q = {
+        type: "multipart",
+        fields: [
+          { id: "air", label: "Actual air", unit: "kg", inputType: "numeric", accepted: [20.8], tolerance: 0.02 },
+          { id: "dir", label: "Slant", inputType: "select", options: ["Left", "Right"], correct: "Right" },
+        ],
+      };
+      const r = G.gradeQuestion(q, { air: "20.8", dir: "Right" });
+      return r.correct && r.fieldResults.air.correct && r.fieldResults.dir.correct;
+    });
+
+    const passed = tests.filter((t) => t.ok).length;
+    const failed = tests.length - passed;
+    const sum = document.getElementById("summary");
+    sum.textContent = `${passed} / ${tests.length} passed (${failed} failed)`;
+    sum.className = "summary " + (failed === 0 ? "pass" : "fail");
+    document.getElementById("results").innerHTML = tests
+      .map((t) => `<div class="case ${t.ok ? "ok" : "bad"}"><span>${t.ok ? "PASS" : "FAIL"} — ${t.name}</span><span>${t.err}</span></div>`)
+      .join("");
+  </script>
+</body>
+</html>

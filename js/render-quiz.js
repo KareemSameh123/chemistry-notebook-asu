@@ -1,0 +1,509 @@
+/* Renders the Practice Questions tab with jump strip, filters, grading, solution reveal, and Prev/Next nav */
+(function () {
+  const { esc, renderTable, renderDiagram } = window.ChemRenderHelpers;
+
+  function typeLabel(type) {
+    if (type === "mcq") return "Multiple choice";
+    if (type === "numeric") return "Numeric answer";
+    if (type === "multipart") return "Multi-part calculation";
+    return "Sketch / written check";
+  }
+
+  function statusLabel(status) {
+    if (status === "correct") return "Correct";
+    if (status === "wrong") return "Incorrect";
+    if (status === "review") return "Needs review";
+    return "";
+  }
+
+  function getFilteredQuestions(lesson, filter) {
+    const qs = lesson.questions || [];
+    if (filter === "unanswered") {
+      return qs.filter((q) => !window.ChemStorage.getResult(q.id));
+    }
+    if (filter === "wrong") {
+      return qs.filter((q) => {
+        const r = window.ChemStorage.getResult(q.id);
+        return r && (r.status === "wrong" || r.status === "review");
+      });
+    }
+    return qs;
+  }
+
+  function renderSolutionHTML(q, showSelfCheckButtons) {
+    const steps = (q.solutionSteps || [])
+      .map((s) => `<div>${esc(s)}</div>`)
+      .join("");
+    const tableHtml =
+      q.solutionTable && q.solutionTable.headers
+        ? renderTable(q.solutionTable.headers, q.solutionTable.rows, "solution-table")
+        : "";
+    const diagHtml = q.solutionDiagram
+      ? renderDiagram(q.solutionDiagram, q.solutionDiagramCaption || "Solution diagram", "solution-diagram")
+      : "";
+
+    const selfButtons = showSelfCheckButtons
+      ? `
+        <div class="selfcheck-actions">
+          <button type="button" class="btn btn-ok" data-selfcheck="correct">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            I got it right
+          </button>
+          <button type="button" class="btn btn-warn" data-selfcheck="review">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Needs review
+          </button>
+        </div>
+      `
+      : "";
+
+    return `
+      <div class="solution-panel" id="solution-panel">
+        <div class="solution-head">
+          <span class="solution-title">Step-by-step solution</span>
+        </div>
+        ${q.answerSummary ? `<div class="solution-answer">${esc(q.answerSummary)}</div>` : ""}
+        <div class="solution-steps">${steps}</div>
+        ${tableHtml}
+        ${diagHtml}
+        ${selfButtons}
+      </div>
+    `;
+  }
+
+  window.ChemRenderQuiz = function (container, lesson, state, callbacks) {
+    const allQs = lesson.questions || [];
+    const filter = state.filter || "all";
+    const stats = window.ChemStorage.getLessonStats(lesson);
+    const filtered = getFilteredQuestions(lesson, filter);
+
+    // Resolve current question inside filtered list
+    let activeQ = filtered.find((q) => q.number === state.qNumber);
+    if (!activeQ && filtered.length > 0) {
+      activeQ = filtered[0];
+      state.qNumber = activeQ.number;
+    }
+
+    const toolbarHtml = `
+      <div class="quiz-toolbar">
+        <div class="quiz-counter">
+          ${activeQ ? `Question ${activeQ.number} of ${allQs.length}` : `0 matching questions`}
+          · <span style="color:var(--ok);">${stats.correct} correct</span>${stats.wrong + stats.review > 0 ? ` · <span style="color:var(--err);">${stats.wrong + stats.review} to retry</span>` : ""}
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter questions">
+          <button type="button" class="filter-pill ${filter === "all" ? "active" : ""}" data-filter="all">All (${allQs.length})</button>
+          <button type="button" class="filter-pill ${filter === "unanswered" ? "active" : ""}" data-filter="unanswered">Unanswered (${allQs.length - stats.answered})</button>
+          <button type="button" class="filter-pill ${filter === "wrong" ? "active" : ""}" data-filter="wrong">Retry wrong (${stats.wrong + stats.review})</button>
+        </div>
+      </div>
+    `;
+
+    const jumpHtml = `
+      <div class="jump-strip" aria-label="Jump to question">
+        ${filtered
+          .map((q) => {
+            const r = window.ChemStorage.getResult(q.id);
+            const cls = [
+              "jump-num",
+              r ? `status-${r.status}` : "",
+              activeQ && q.number === activeQ.number ? "active" : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
+            return `<button type="button" class="${cls}" data-jump="${q.number}" aria-label="Question ${q.number}">${q.number}</button>`;
+          })
+          .join("")}
+      </div>
+    `;
+
+    if (!activeQ) {
+      container.innerHTML = `
+        ${toolbarHtml}
+        <div class="empty-state">
+          <h3>${filter === "wrong" ? "No wrong or review questions here" : "All questions answered"}</h3>
+          <p>${filter === "wrong" ? "You have no flagged mistakes left in this lesson." : "Switch back to All to review any question."}</p>
+          <button type="button" class="btn btn-primary" data-filter="all">Show all questions</button>
+        </div>
+      `;
+      container.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => callbacks.onFilterChange(btn.dataset.filter));
+      });
+      return;
+    }
+
+    const q = activeQ;
+    const saved = window.ChemStorage.getResult(q.id);
+    const localState = state.localAttempt && state.localAttempt.qid === q.id ? state.localAttempt : null;
+
+    // Determine whether we are currently displaying a graded attempt
+    const showingResult = localState ? localState.graded : Boolean(saved && q.type !== "selfcheck");
+    const lastGrade = localState && localState.grade ? localState.grade : null;
+    const currentStatus = localState && localState.status ? localState.status : saved ? saved.status : null;
+    const savedInput = localState ? localState.input : saved ? saved.input : null;
+    const showSolution =
+      (localState && localState.showSolution) ||
+      currentStatus === "wrong" ||
+      currentStatus === "review";
+
+    // Build answer input HTML
+    let answerHtml = "";
+    if (q.type === "mcq") {
+      const chosen = typeof savedInput === "string" ? savedInput : "";
+      const optsHtml = (q.options || [])
+        .map((opt) => {
+          const isSel = chosen.toLowerCase() === opt.key.toLowerCase();
+          const isCorrectOpt = opt.key.toLowerCase() === String(q.correctOption).toLowerCase();
+          const cls = ["mcq-option"];
+          if (showingResult) {
+            if (isCorrectOpt) cls.push("is-correct");
+            else if (isSel && !isCorrectOpt) cls.push("is-wrong");
+          } else if (isSel) {
+            cls.push("selected");
+          }
+          return `
+            <button type="button" class="${cls.join(" ")}" data-mcq="${esc(opt.key)}" ${showingResult ? "disabled" : ""}>
+              <span class="mcq-key">${esc(opt.key)}</span>
+              <span class="mcq-label">${esc(opt.label)}</span>
+            </button>
+          `;
+        })
+        .join("");
+      answerHtml = `<div class="mcq-list" role="radiogroup" aria-label="Answer options">${optsHtml}</div>`;
+    } else if (q.type === "numeric") {
+      const f = q.field || { label: "Answer", unit: "", accepted: [0], tolerance: 0.02 };
+      const val = typeof savedInput === "string" ? savedInput : "";
+      const rowState = showingResult
+        ? currentStatus === "correct"
+          ? "state-ok"
+          : "state-err"
+        : "";
+      const tolPct = Math.round((f.tolerance != null ? f.tolerance : 0.02) * 100);
+      answerHtml = `
+        <div class="fields-grid">
+          <div class="field-group">
+            <label class="field-label" for="num-input-${esc(q.id)}">
+              <span>${esc(f.label || "Answer")}</span>
+              ${showingResult ? `<span class="field-result-mark ${currentStatus === "correct" ? "ok" : "err"}">${currentStatus === "correct" ? "Correct" : "Incorrect"}</span>` : ""}
+            </label>
+            <div class="input-row ${rowState}">
+              <input id="num-input-${esc(q.id)}" class="num-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter value (e.g. 5.8e11 or 1.42)" value="${esc(val)}" data-field-single="1" ${showingResult ? "readonly" : ""}>
+              ${f.unit ? `<span class="unit-tag">${esc(f.unit)}</span>` : ""}
+            </div>
+          </div>
+        </div>
+        <div class="field-helper">Rounding tolerance: ±${tolPct}% accepted. Supports scientific notation (<code>5.8e11</code> or <code>5.8 x 10^11</code>), commas, and fractions.</div>
+      `;
+    } else if (q.type === "multipart") {
+      const inpObj = savedInput && typeof savedInput === "object" ? savedInput : {};
+      const fres = lastGrade && lastGrade.fieldResults ? lastGrade.fieldResults : null;
+      const fieldsHtml = (q.fields || [])
+        .map((f) => {
+          const val = inpObj[f.id] != null ? String(inpObj[f.id]) : "";
+          let rState = "";
+          let mark = "";
+          if (showingResult) {
+            let ok = false;
+            if (fres && fres[f.id]) {
+              ok = fres[f.id].correct;
+            } else {
+              ok = window.ChemGrader.checkField(val, f).correct;
+            }
+            rState = ok ? "state-ok" : "state-err";
+            mark = `<span class="field-result-mark ${ok ? "ok" : "err"}">${ok ? "Correct" : "Incorrect"}</span>`;
+          }
+          if (f.inputType === "select") {
+            const optEls = (f.options || [])
+              .map((o) => `<option value="${esc(o)}" ${val === o ? "selected" : ""}>${esc(o)}</option>`)
+              .join("");
+            return `
+              <div class="field-group">
+                <label class="field-label" for="mp-${esc(f.id)}">
+                  <span>${esc(f.label)}</span>
+                  ${mark}
+                </label>
+                <div class="input-row ${rState}">
+                  <select id="mp-${esc(f.id)}" class="select-input" data-field-id="${esc(f.id)}" ${showingResult ? "disabled" : ""}>
+                    <option value="">Select…</option>
+                    ${optEls}
+                  </select>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="field-group">
+              <label class="field-label" for="mp-${esc(f.id)}">
+                <span>${esc(f.label)}</span>
+                ${mark}
+              </label>
+              <div class="input-row ${rState}">
+                <input id="mp-${esc(f.id)}" class="num-input" type="text" autocomplete="off" placeholder="${f.inputType === "text" ? "Enter answer" : "Value"}" value="${esc(val)}" data-field-id="${esc(f.id)}" ${showingResult ? "readonly" : ""}>
+                ${f.unit ? `<span class="unit-tag">${esc(f.unit)}</span>` : ""}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+      answerHtml = `
+        <div class="fields-grid">${fieldsHtml}</div>
+        <div class="field-helper">Each part is graded individually with ±2% rounding tolerance on numeric values.</div>
+      `;
+    } else {
+      // selfcheck
+      const padVal = typeof savedInput === "string" ? savedInput : "";
+      answerHtml = `
+        <label class="field-label" for="scratch-${esc(q.id)}" style="margin-bottom:6px;">Working space (optional scratchpad)</label>
+        <textarea id="scratch-${esc(q.id)}" class="scratchpad" placeholder="${esc(q.selfCheckHint || "Sketch on paper or outline your answer here, then reveal the model solution to self-check.")}">${esc(padVal)}</textarea>
+      `;
+    }
+
+    // Feedback banner
+    let feedbackHtml = "";
+    if (showingResult && currentStatus) {
+      if (currentStatus === "correct") {
+        let signMsg = "";
+        if (lastGrade && lastGrade.signNote) {
+          signMsg = `<div class="feedback-detail">${esc(lastGrade.signNote)}</div>`;
+        } else if (lastGrade && lastGrade.fieldResults) {
+          const notes = Object.values(lastGrade.fieldResults)
+            .map((fr) => fr.signNote)
+            .filter(Boolean);
+          if (notes.length) {
+            signMsg = `<div class="feedback-detail">${esc(notes[0])}</div>`;
+          }
+        }
+        feedbackHtml = `
+          <div class="feedback-banner ok" role="status">
+            <div class="feedback-title">Correct</div>
+            ${signMsg}
+          </div>
+        `;
+      } else if (currentStatus === "wrong") {
+        const expected =
+          q.answerSummary ||
+          (lastGrade && lastGrade.expectedDisplay ? lastGrade.expectedDisplay : "");
+        feedbackHtml = `
+          <div class="feedback-banner err" role="alert">
+            <div class="feedback-title">Not quite right — review the step-by-step solution below</div>
+            ${expected ? `<div class="feedback-detail">Expected answer: ${esc(expected)}</div>` : ""}
+          </div>
+        `;
+      }
+    }
+
+    // Action buttons
+    let actionsHtml = "";
+    if (q.type === "selfcheck") {
+      actionsHtml = `
+        <button type="button" class="btn btn-primary" id="btn-reveal-sol">${showSolution ? "Hide solution" : "Reveal model answer & diagram"}</button>
+      `;
+    } else if (showingResult) {
+      actionsHtml = `
+        <button type="button" class="btn" id="btn-try-again">Try again</button>
+        ${!showSolution ? `<button type="button" class="btn btn-ghost" id="btn-reveal-sol">Show solution</button>` : ""}
+      `;
+    } else {
+      actionsHtml = `
+        <button type="button" class="btn btn-primary" id="btn-check">Check answer</button>
+        <button type="button" class="btn btn-ghost" id="btn-reveal-sol">${showSolution ? "Hide solution" : "Show solution"}</button>
+      `;
+    }
+
+    // Prompt table & diagram
+    const promptTableHtml =
+      q.promptTable && q.promptTable.headers
+        ? renderTable(q.promptTable.headers, q.promptTable.rows, "q-prompt-table")
+        : "";
+    const promptDiagHtml = q.diagram
+      ? renderDiagram(q.diagram, q.diagramCaption || `Figure for Question ${q.number}`, "q-diagram")
+      : "";
+
+    // Prev / Next indices within filtered list
+    const idx = filtered.findIndex((item) => item.number === q.number);
+    const prevQ = idx > 0 ? filtered[idx - 1] : null;
+    const nextQ = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+    container.innerHTML = `
+      ${toolbarHtml}
+      ${jumpHtml}
+      <article class="question-card" id="active-question-card">
+        <div class="q-meta">
+          <div class="q-meta-left">
+            <span class="lesson-code">Q${q.number}</span>
+            <span class="q-type-label">${esc(typeLabel(q.type))}</span>
+          </div>
+          ${currentStatus ? `<span class="q-status-badge ${currentStatus}">${esc(statusLabel(currentStatus))}</span>` : ""}
+        </div>
+        <div class="q-prompt">${esc(q.prompt)}</div>
+        ${promptTableHtml}
+        ${promptDiagHtml}
+        ${answerHtml}
+        <div class="q-actions">${actionsHtml}</div>
+        ${feedbackHtml}
+        ${showSolution ? renderSolutionHTML(q, q.type === "selfcheck") : ""}
+      </article>
+      <div class="quiz-nav">
+        <button type="button" class="btn" id="btn-prev-q" ${prevQ ? "" : "disabled"}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Previous${prevQ ? ` (Q${prevQ.number})` : ""}
+        </button>
+        <div class="quiz-nav-hint">
+          <span class="kbd">←</span><span class="kbd">→</span> navigate · <span class="kbd">Enter</span> check
+        </div>
+        <button type="button" class="btn ${nextQ ? "btn-primary" : ""}" id="btn-next-q" ${nextQ ? "" : "disabled"}>
+          Next${nextQ ? ` (Q${nextQ.number})` : ""}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    `;
+
+    // Wire filter pills
+    container.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => callbacks.onFilterChange(btn.dataset.filter));
+    });
+
+    // Wire jump buttons
+    container.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => callbacks.onJump(parseInt(btn.dataset.jump, 10)));
+    });
+
+    // Helper to read current input from DOM
+    function readInput() {
+      if (q.type === "mcq") {
+        return localState ? localState.input : savedInput || "";
+      }
+      if (q.type === "numeric") {
+        const el = container.querySelector("[data-field-single]");
+        return el ? el.value : "";
+      }
+      if (q.type === "multipart") {
+        const out = {};
+        container.querySelectorAll("[data-field-id]").forEach((el) => {
+          out[el.dataset.fieldId] = el.value;
+        });
+        return out;
+      }
+      const pad = container.querySelector(".scratchpad");
+      return pad ? pad.value : "";
+    }
+
+    // Wire MCQ selection
+    container.querySelectorAll("[data-mcq]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (showingResult) return;
+        const val = btn.dataset.mcq;
+        state.localAttempt = {
+          qid: q.id,
+          input: val,
+          graded: false,
+          status: null,
+          grade: null,
+          showSolution: showSolution,
+        };
+        container.querySelectorAll("[data-mcq]").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.mcq === val);
+        });
+      });
+    });
+
+    // Wire Check button
+    function submitAnswer() {
+      const input = readInput();
+      const grade = window.ChemGrader.gradeQuestion(q, input);
+      if (grade.empty) {
+        const target = container.querySelector(".num-input, .select-input");
+        if (target) target.focus();
+        return;
+      }
+      const status = grade.correct ? "correct" : "wrong";
+      window.ChemStorage.setResult(q.id, status, input);
+      state.localAttempt = {
+        qid: q.id,
+        input,
+        graded: true,
+        status,
+        grade,
+        showSolution: status === "wrong", // Auto-reveal step-by-step solution on wrong answer!
+      };
+      callbacks.onProgressUpdate();
+      callbacks.onRerender();
+    }
+
+    const checkBtn = container.querySelector("#btn-check");
+    if (checkBtn) checkBtn.addEventListener("click", submitAnswer);
+
+    // Enter key submits when focused inside an input (not textarea)
+    container.querySelectorAll(".num-input, .select-input").forEach((el) => {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !showingResult) {
+          e.preventDefault();
+          submitAnswer();
+        }
+      });
+    });
+
+    // Wire Try Again
+    const tryAgainBtn = container.querySelector("#btn-try-again");
+    if (tryAgainBtn) {
+      tryAgainBtn.addEventListener("click", () => {
+        window.ChemStorage.clearResult(q.id);
+        state.localAttempt = {
+          qid: q.id,
+          input: q.type === "multipart" ? {} : "",
+          graded: false,
+          status: null,
+          grade: null,
+          showSolution: false,
+        };
+        callbacks.onProgressUpdate();
+        callbacks.onRerender();
+      });
+    }
+
+    // Wire Show/Hide Solution
+    const revealBtn = container.querySelector("#btn-reveal-sol");
+    if (revealBtn) {
+      revealBtn.addEventListener("click", () => {
+        const input = readInput();
+        state.localAttempt = {
+          qid: q.id,
+          input,
+          graded: showingResult,
+          status: currentStatus,
+          grade: lastGrade,
+          showSolution: !showSolution,
+        };
+        callbacks.onRerender();
+      });
+    }
+
+    // Wire Self-check buttons
+    container.querySelectorAll("[data-selfcheck]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const st = btn.dataset.selfcheck; // "correct" | "review"
+        const padVal = readInput();
+        window.ChemStorage.setResult(q.id, st, padVal);
+        state.localAttempt = {
+          qid: q.id,
+          input: padVal,
+          graded: true,
+          status: st,
+          grade: null,
+          showSolution: true,
+        };
+        callbacks.onProgressUpdate();
+        callbacks.onRerender();
+      });
+    });
+
+    // Wire Prev / Next
+    const prevBtn = container.querySelector("#btn-prev-q");
+    const nextBtn = container.querySelector("#btn-next-q");
+    if (prevBtn && prevQ) prevBtn.addEventListener("click", () => callbacks.onJump(prevQ.number));
+    if (nextBtn && nextQ) nextBtn.addEventListener("click", () => callbacks.onJump(nextQ.number));
+
+    // Expose prev/next for global keyboard shortcuts
+    state._prevNum = prevQ ? prevQ.number : null;
+    state._nextNum = nextQ ? nextQ.number : null;
+  };
+})();
