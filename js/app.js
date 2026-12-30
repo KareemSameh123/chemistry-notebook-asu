@@ -284,12 +284,13 @@
                 .map((l) => {
                   const st = window.ChemStorage.getLessonStats(l);
                   const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+                  const fundCount = (l.questions || []).filter((q) => Boolean(q.fundamental)).length;
                   return `
                     <article class="lesson-card">
                       <div>
                         <div class="lesson-card-head">
                           <span class="lesson-code">${esc(l.id)}</span>
-                          <span class="chapter-section-meta">${st.total} Qs</span>
+                          <span class="chapter-section-meta">${fundCount > 0 ? `${fundCount} core · ` : ""}${st.total} Qs</span>
                         </div>
                         <h3 class="lesson-card-title">${esc(l.title)}</h3>
                       </div>
@@ -300,6 +301,7 @@
                       </div>
                       <div class="lesson-card-actions">
                         <button type="button" class="btn" data-go-explain="${esc(l.id)}">Explanation</button>
+                        ${fundCount > 0 ? `<button type="button" class="btn" data-go-fund="${esc(l.id)}" title="Practice the ${fundCount} fundamental questions covering all ideas">Core (${fundCount})</button>` : ""}
                         <button type="button" class="btn btn-primary" data-go-quiz="${esc(l.id)}">Practice</button>
                       </div>
                     </article>
@@ -351,6 +353,16 @@
     });
     main.querySelectorAll("[data-go-quiz]").forEach((b) => {
       b.addEventListener("click", () => navigate(`#lesson/${b.dataset.goQuiz}/q/1`));
+    });
+    main.querySelectorAll("[data-go-fund]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const lid = b.dataset.goFund;
+        state.lessonId = lid;
+        state.section = "all";
+        state.filter = "fundamental";
+        state.localAttempt = null;
+        navigate(`#lesson/${lid}/q/1`);
+      });
     });
     const homeRetryBtn = main.querySelector("#home-retry-btn");
     if (homeRetryBtn) {

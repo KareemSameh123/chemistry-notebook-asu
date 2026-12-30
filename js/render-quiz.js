@@ -27,6 +27,9 @@
   }
 
   function getFilteredQuestions(sectionQs, filter) {
+    if (filter === "fundamental") {
+      return sectionQs.filter((q) => Boolean(q.fundamental));
+    }
     if (filter === "unanswered") {
       return sectionQs.filter((q) => !window.ChemStorage.getResult(q.id));
     }
@@ -88,7 +91,9 @@
 
     const essayCount = allQs.filter((q) => q.type !== "mcq").length;
     const mcqCount = allQs.filter((q) => q.type === "mcq").length;
+    const lessonFundCount = allQs.filter((q) => Boolean(q.fundamental)).length;
     const sectionQs = getSectionQuestions(lesson, section);
+    const secFundCount = sectionQs.filter((q) => Boolean(q.fundamental)).length;
 
     // Per-section status counts
     let secCorrect = 0;
@@ -139,6 +144,7 @@
       <div class="quiz-toolbar">
         <div class="filter-pills" role="group" aria-label="Filter questions">
           <button type="button" class="filter-pill ${filter === "all" ? "active" : ""}" data-filter="all">All (${sectionQs.length})</button>
+          ${lessonFundCount > 0 ? `<button type="button" class="filter-pill filter-pill-fundamental ${filter === "fundamental" ? "active" : ""}" data-filter="fundamental" ${secFundCount === 0 ? "disabled" : ""}><span class="filter-dot" aria-hidden="true"></span>Fundamental (${secFundCount})</button>` : ""}
           <button type="button" class="filter-pill ${filter === "unanswered" ? "active" : ""}" data-filter="unanswered">Unanswered (${sectionQs.length - secAnswered})</button>
           <button type="button" class="filter-pill ${filter === "wrong" ? "active" : ""}" data-filter="wrong">Retry wrong (${secWrong + secReview})</button>
         </div>
@@ -155,13 +161,17 @@
             const r = window.ChemStorage.getResult(q.id);
             const cls = [
               "jump-num",
+              q.fundamental ? "is-fundamental" : "",
               r ? `status-${r.status}` : "",
               activeQ && q.number === activeQ.number ? "active" : "",
             ]
               .filter(Boolean)
               .join(" ");
             const label = isRetryView && q._tag ? q._tag : q.number;
-            return `<button type="button" class="${cls}" data-jump="${q.number}" aria-label="Question ${esc(label)}">${esc(label)}</button>`;
+            const title = q.fundamental
+              ? `Fundamental${q.fundamentalTag ? `: ${q.fundamentalTag}` : ""}`
+              : `Question ${label}`;
+            return `<button type="button" class="${cls}" data-jump="${q.number}" title="${esc(title)}" aria-label="${esc(title)}">${esc(label)}</button>`;
           })
           .join("")}
       </div>
@@ -404,6 +414,7 @@
         <div class="q-meta">
           <div class="q-meta-left">
             <span class="lesson-code">${esc(displayTag)}</span>
+            ${q.fundamental ? `<span class="q-fundamental-badge" title="Core question covering a key exam idea">Fundamental${q.fundamentalTag ? ` · ${esc(q.fundamentalTag)}` : ""}</span>` : ""}
             <span class="q-type-label">${esc(typeLabel(q.type))}${isRetryView && q._lessonTitle ? ` · ${esc(q._lessonTitle)}` : ""}</span>
           </div>
           ${currentStatus ? `<span class="q-status-badge ${currentStatus}">${esc(statusLabel(currentStatus))}</span>` : ""}

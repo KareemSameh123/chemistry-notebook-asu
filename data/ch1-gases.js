@@ -257,7 +257,9 @@ window.CHEM_DATA.lessons["1.1"] = {
         "absTolerance": null,
         "ignoreSign": false,
         "signNote": ""
-      }
+      },
+      "fundamental": true,
+      "fundamentalTag": "Vacuum molecules & SI units"
     },
     {
       "id": "1.1-q3",
@@ -380,7 +382,9 @@ window.CHEM_DATA.lessons["1.1"] = {
         "absTolerance": null,
         "ignoreSign": false,
         "signNote": ""
-      }
+      },
+      "fundamental": true,
+      "fundamentalTag": "Stoichiometry to gas volume"
     },
     {
       "id": "1.1-q7",
@@ -444,7 +448,9 @@ window.CHEM_DATA.lessons["1.1"] = {
         "absTolerance": null,
         "ignoreSign": false,
         "signNote": ""
-      }
+      },
+      "fundamental": true,
+      "fundamentalTag": "Gas over water + stoichiometry"
     },
     {
       "id": "1.1-q9",
@@ -475,7 +481,9 @@ window.CHEM_DATA.lessons["1.1"] = {
         "absTolerance": null,
         "ignoreSign": false,
         "signNote": ""
-      }
+      },
+      "fundamental": true,
+      "fundamentalTag": "Multi-step P-V-T-n state change"
     },
     {
       "id": "1.1-q10",
@@ -511,7 +519,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "$\\frac{3}{2}$"
         }
       ],
-      "correctOption": "d"
+      "correctOption": "d",
+      "fundamental": true,
+      "fundamentalTag": "Combined gas law factor change"
     },
     {
       "id": "1.1-q11",
@@ -604,7 +614,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "${N}_{2}$"
         }
       ],
-      "correctOption": "d"
+      "correctOption": "d",
+      "fundamental": true,
+      "fundamentalTag": "Gas identity via equal mass"
     },
     {
       "id": "1.1-q14",
@@ -681,7 +693,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "$1.1\\ \\text{L}$"
         }
       ],
-      "correctOption": "a"
+      "correctOption": "a",
+      "fundamental": true,
+      "fundamentalTag": "Avogadro gas-volume reaction ratio"
     },
     {
       "id": "1.1-q16",
@@ -758,7 +772,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "${O}_{2}$, $N{O}_{2}$: $0.166$, $0.333\\ \\text{atm}$"
         }
       ],
-      "correctOption": "d"
+      "correctOption": "d",
+      "fundamental": true,
+      "fundamentalTag": "Limiting reactant gas mixture"
     },
     {
       "id": "1.1-q18",
@@ -868,7 +884,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "Pressure must be exerted on a sample of a gas in order to confine it."
         }
       ],
-      "correctOption": "a"
+      "correctOption": "a",
+      "fundamental": true,
+      "fundamentalTag": "Gas density pressure-dependence trap"
     },
     {
       "id": "1.1-q21",
@@ -909,7 +927,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "$27.6\\ \\text{mL}$"
         }
       ],
-      "correctOption": "d"
+      "correctOption": "d",
+      "fundamental": true,
+      "fundamentalTag": "Gas over water to STP"
     },
     {
       "id": "1.1-q22",
@@ -1143,7 +1163,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "$21.2\\ \\text{g}$"
         }
       ],
-      "correctOption": "d"
+      "correctOption": "d",
+      "fundamental": true,
+      "fundamentalTag": "Adding gas at constant V/T"
     },
     {
       "id": "1.1-q28",
@@ -1181,7 +1203,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "$15.05\\ \\text{g/mol}$"
         }
       ],
-      "correctOption": "c"
+      "correctOption": "c",
+      "fundamental": true,
+      "fundamentalTag": "Stoppered flask experimental molar mass"
     },
     {
       "id": "1.1-q29",
@@ -1286,7 +1310,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "The average speed of $C{O}_{2}$ molecules is greater than that of ${N}_{2}$ molecules."
         }
       ],
-      "correctOption": "a"
+      "correctOption": "a",
+      "fundamental": true,
+      "fundamentalTag": "Equal moles & kinetic theory"
     },
     {
       "id": "1.1-q32",
@@ -1394,7 +1420,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           "label": "$3,020\\ \\text{kPa}$"
         }
       ],
-      "correctOption": "c"
+      "correctOption": "c",
+      "fundamental": true,
+      "fundamentalTag": "Molecules to pressure in kPa"
     },
     {
       "id": "1.1-q35",
@@ -1492,7 +1520,9 @@ window.CHEM_DATA.lessons["1.1"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "STP density & biscuit stoichiometry"
     },
     {
       "id": "1.1-q37",
@@ -1845,7 +1875,9 @@ window.CHEM_DATA.lessons["1.1"] = {
       ],
       "solutionTable": null,
       "solutionDiagram": null,
-      "solutionDiagramCaption": null
+      "solutionDiagramCaption": null,
+      "fundamental": true,
+      "fundamentalTag": "Charles law Kelvin trap"
     },
     {
       "id": "1.1-q46",
@@ -2227,7 +2259,9 @@ window.CHEM_DATA.lessons["1.1"] = {
       ],
       "solutionTable": null,
       "solutionDiagram": null,
-      "solutionDiagramCaption": null
+      "solutionDiagramCaption": null,
+      "fundamental": true,
+      "fundamentalTag": "Kilogram-mole volume at STP"
     },
     {
       "id": "1.1-q56",
@@ -2283,7 +2317,9 @@ window.CHEM_DATA.lessons["1.1"] = {
       ],
       "solutionTable": null,
       "solutionDiagram": null,
-      "solutionDiagramCaption": null
+      "solutionDiagramCaption": null,
+      "fundamental": true,
+      "fundamentalTag": "Solid-vs-gas density law trap"
     },
     {
       "id": "1.1-q58",
@@ -2604,7 +2640,9 @@ window.CHEM_DATA.lessons["1.2"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Mixing gases at different T/P"
     },
     {
       "id": "1.2-q3",
@@ -2638,7 +2676,9 @@ window.CHEM_DATA.lessons["1.2"] = {
         "absTolerance": null,
         "ignoreSign": false,
         "signNote": ""
-      }
+      },
+      "fundamental": true,
+      "fundamentalTag": "Air density from composition"
     },
     {
       "id": "1.2-q4",
@@ -2714,7 +2754,9 @@ window.CHEM_DATA.lessons["1.2"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Reverse Dalton pressures to mass"
     },
     {
       "id": "1.2-q5",
@@ -2767,7 +2809,9 @@ window.CHEM_DATA.lessons["1.2"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "3-gas mixture total/partial pressures"
     },
     {
       "id": "1.2-q6",
@@ -2846,7 +2890,9 @@ window.CHEM_DATA.lessons["1.2"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Decomposition stoichiometry + partial pressures"
     },
     {
       "id": "1.2-q7",
@@ -2972,7 +3018,9 @@ window.CHEM_DATA.lessons["1.2"] = {
           "label": "The pressures of both gases are the same."
         }
       ],
-      "correctOption": "a"
+      "correctOption": "a",
+      "fundamental": true,
+      "fundamentalTag": "Equal-mass O2 vs HBr comparison"
     },
     {
       "id": "1.2-q9",
@@ -3088,7 +3136,9 @@ window.CHEM_DATA.lessons["1.2"] = {
           "label": "He: $0.16\\ \\text{atm}$ and Ne: $0.5\\ \\text{atm}$"
         }
       ],
-      "correctOption": "a"
+      "correctOption": "a",
+      "fundamental": true,
+      "fundamentalTag": "Stopcock two-bulb Boyle-Dalton mixing"
     },
     {
       "id": "1.2-q12",
@@ -3161,7 +3211,9 @@ window.CHEM_DATA.lessons["1.2"] = {
           "label": "$26.6\\ \\text{g}$"
         }
       ],
-      "correctOption": "c"
+      "correctOption": "c",
+      "fundamental": true,
+      "fundamentalTag": "Pressure ratio to unknown mass"
     },
     {
       "id": "1.2-q14",
@@ -3196,7 +3248,9 @@ window.CHEM_DATA.lessons["1.2"] = {
           "label": "$25\\%$ ${N}_{2}$, $75\\%$ $N{H}_{3}$"
         }
       ],
-      "correctOption": "a"
+      "correctOption": "a",
+      "fundamental": true,
+      "fundamentalTag": "Removing one gas for composition"
     },
     {
       "id": "1.2-q15",
@@ -3456,7 +3510,9 @@ window.CHEM_DATA.lessons["1.3"] = {
           "label": "Lowest temperature and highest pressure at which gas and liquid can coexist."
         }
       ],
-      "correctOption": "a"
+      "correctOption": "a",
+      "fundamental": true,
+      "fundamentalTag": "Critical point phase coexistence"
     },
     {
       "id": "1.3-q2",
@@ -3491,7 +3547,9 @@ window.CHEM_DATA.lessons["1.3"] = {
           "label": "The temperature below which the gas cannot be liquefied."
         }
       ],
-      "correctOption": "c"
+      "correctOption": "c",
+      "fundamental": true,
+      "fundamentalTag": "Critical temperature definition"
     },
     {
       "id": "1.3-q3",
@@ -3526,7 +3584,9 @@ window.CHEM_DATA.lessons["1.3"] = {
           "label": "He with Tc $=-268^{\\circ}\\text{C}$"
         }
       ],
-      "correctOption": "a"
+      "correctOption": "a",
+      "fundamental": true,
+      "fundamentalTag": "Comparing Tc for liquefaction"
     }
   ]
 };
@@ -3783,7 +3843,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           ],
           "correct": "Reversible"
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Max/min work & evaporation rules"
     },
     {
       "id": "1.4-q2",
@@ -3813,7 +3875,9 @@ window.CHEM_DATA.lessons["1.4"] = {
         "absTolerance": null,
         "ignoreSign": true,
         "signNote": "Magnitude is right. Work expended on compression is positive in magnitude ($363{,}321.8\\ \\text{J}$); a negative sign reflects the signed convention for work done ON the gas."
-      }
+      },
+      "fundamental": true,
+      "fundamentalTag": "Reversible compression minimum work"
     },
     {
       "id": "1.4-q3",
@@ -3856,7 +3920,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Expansion min vs max work"
     },
     {
       "id": "1.4-q4",
@@ -3945,7 +4011,9 @@ window.CHEM_DATA.lessons["1.4"] = {
         "absTolerance": null,
         "ignoreSign": false,
         "signNote": ""
-      }
+      },
+      "fundamental": true,
+      "fundamentalTag": "Explosion work & initial pressure"
     },
     {
       "id": "1.4-q7",
@@ -4035,7 +4103,9 @@ window.CHEM_DATA.lessons["1.4"] = {
         "absTolerance": null,
         "ignoreSign": false,
         "signNote": ""
-      }
+      },
+      "fundamental": true,
+      "fundamentalTag": "Gradual evaporation reversible expansion"
     },
     {
       "id": "1.4-q10",
@@ -4078,7 +4148,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Escaped cylinder gas mass/work"
     },
     {
       "id": "1.4-q11",
@@ -4187,7 +4259,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           ],
           "correct": "W_rev > W_2-step > W_1-step"
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Single, multi-stage & reversible work"
     },
     {
       "id": "1.4-q13",
@@ -4251,7 +4325,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Curved P-V diagram reversible work"
     },
     {
       "id": "1.4-q14",
@@ -4315,7 +4391,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Stepped P-V diagram irreversible work"
     },
     {
       "id": "1.4-q15",
@@ -4546,7 +4624,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           ],
           "tolerance": 0.02
         }
-      ]
+      ],
+      "fundamental": true,
+      "fundamentalTag": "Vacuum & constant-pressure work"
     },
     {
       "id": "1.4-q21",
@@ -4645,7 +4725,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           "label": "Negative"
         }
       ],
-      "correctOption": "c"
+      "correctOption": "c",
+      "fundamental": true,
+      "fundamentalTag": "Work sign convention by system"
     },
     {
       "id": "1.4-q23",
@@ -4715,7 +4797,9 @@ window.CHEM_DATA.lessons["1.4"] = {
           "label": "The same change in internal energy occurs during each process."
         }
       ],
-      "correctOption": "d"
+      "correctOption": "d",
+      "fundamental": true,
+      "fundamentalTag": "Internal energy vs work path"
     }
   ]
 };
