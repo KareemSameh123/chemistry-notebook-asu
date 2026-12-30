@@ -460,10 +460,15 @@
       btn.addEventListener("click", () => callbacks.onJump(parseInt(btn.dataset.jump, 10)));
     });
 
-    // Helper to read current input from DOM
+    // Helper to read current input from DOM / live state
     function readInput() {
       if (q.type === "mcq") {
-        return localState ? localState.input : savedInput || "";
+        if (state.localAttempt && state.localAttempt.qid === q.id && state.localAttempt.input) {
+          return state.localAttempt.input;
+        }
+        const sel = container.querySelector(".mcq-option.selected");
+        if (sel) return sel.dataset.mcq || "";
+        return typeof savedInput === "string" ? savedInput : "";
       }
       if (q.type === "numeric") {
         const el = container.querySelector("[data-field-single]");
