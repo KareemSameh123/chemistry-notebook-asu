@@ -138,6 +138,9 @@
           <button type="button" class="filter-pill ${filter === "unanswered" ? "active" : ""}" data-filter="unanswered">Unanswered (${sectionQs.length - secAnswered})</button>
           <button type="button" class="filter-pill ${filter === "wrong" ? "active" : ""}" data-filter="wrong">Retry wrong (${secWrong + secReview})</button>
         </div>
+        ${!isRetryView && (secWrong + secReview > 0)
+          ? `<button type="button" class="btn btn-sm" id="btn-retry-lesson-wrong">Retry wrong in lesson (${secWrong + secReview})</button>`
+          : ""}
       </div>
     `;
 
@@ -352,11 +355,13 @@
     } else if (showingResult) {
       actionsHtml = `
         <button type="button" class="btn" id="btn-try-again">Try again</button>
+        ${currentStatus !== "correct" ? `<button type="button" class="btn btn-ok" id="btn-mark-correct">Mark as correct</button>` : ""}
         ${!showSolution ? `<button type="button" class="btn btn-ghost" id="btn-reveal-sol">Show solution</button>` : ""}
       `;
     } else {
       actionsHtml = `
         <button type="button" class="btn btn-primary" id="btn-check">Check answer</button>
+        ${currentStatus !== "correct" ? `<button type="button" class="btn btn-ok" id="btn-mark-correct">Mark as correct</button>` : ""}
         <button type="button" class="btn btn-ghost" id="btn-reveal-sol">${showSolution ? "Hide solution" : "Show solution"}</button>
       `;
     }
@@ -419,6 +424,29 @@
     container.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => callbacks.onFilterChange(btn.dataset.filter));
     });
+
+    // Wire per-lesson "Retry wrong in lesson" button (resets wrong/review flags so they can be re-answered fresh, and switches to Retry wrong)
+    const retryLessonBtn = container.querySelector("#btn-retry-lesson-wrong");
+    if (retryLessonBtn) {
+      retryLessonBtn.addEventListener("click", () => {
+        if (filter !== "wrong") {
+          callbacks.onFilterChange("wrong");
+        } else {
+          // Already viewing wrong questions: clear the current one so user can re-attempt immediately
+          window.ChemStorage.clearResult(q.id);
+          state.localAttempt = {
+            qid: q.id,
+            input: q.type === "multipart" ? {} : "",
+            graded: false,
+            status: null,
+            grade: null,
+            showSolution: false,
+          };
+          callbacks.onProgressUpdate();
+          callbacks.onRerender();
+        }
+      });
+    }
 
     // Wire jump buttons
     container.querySelectorAll("[data-jump]").forEach((btn) => {
@@ -512,6 +540,25 @@
           status: null,
           grade: null,
           showSolution: false,
+        };
+        callbacks.onProgressUpdate();
+        callbacks.onRerender();
+      });
+    }
+
+    // Wire manual "Mark as correct" override (for rounding/paper-work equivalence)
+    const markCorrectBtn = container.querySelector("#btn-mark-correct");
+    if (markCorrectBtn) {
+      markCorrectBtn.addEventListener("click", () => {
+        const input = readInput();
+        window.ChemStorage.setResult(q.id, "correct", input);
+        state.localAttempt = {
+          qid: q.id,
+          input,
+          graded: true,
+          status: "correct",
+          grade: { correct: true, signNote: "Marked as correct manually." },
+          showSolution: showSolution,
         };
         callbacks.onProgressUpdate();
         callbacks.onRerender();
