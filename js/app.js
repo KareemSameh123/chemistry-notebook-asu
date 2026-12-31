@@ -32,7 +32,7 @@
     localAttempt: null,
     retrySnapshot: null, // snapshotted list of wrong/review question refs while in #retry-wrong
     searchQuery: "",
-    openChapters: new Set([1, 2, 3, 4, 5, 6, 7, 8]),
+    openChapters: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]),
     _prevNum: null,
     _nextNum: null,
   };
@@ -317,7 +317,7 @@
     main.innerHTML = `
       <header class="home-hero">
         <h1 class="home-title">Engineering Chemistry Workbook</h1>
-        <p class="home-desc">Chapters 1–8 study guide and interactive problem bank. Read expanded explanations built from the lecture notes, then practice with rounding-tolerant checking and step-by-step solutions.</p>
+        <p class="home-desc">Chapters 1–9 study guide and interactive problem bank. Read expanded explanations built from the lecture notes, then practice with rounding-tolerant checking and step-by-step solutions.</p>
       </header>
       <div class="stats-row">
         <div class="stat-card">
@@ -418,7 +418,7 @@
           <p class="lesson-overview">
             ${qList.length > 0
               ? `Work through ${qList.length} wrong or flagged question${qList.length === 1 ? "" : "s"} from ${lessonSet.size} lesson${lessonSet.size === 1 ? "" : "s"}. Each card lets you answer fresh immediately and updates your saved progress.`
-              : "You have no wrong or flagged questions left across Chapters 1–8."}
+              : "You have no wrong or flagged questions left across Chapters 1–9."}
           </p>
           ${qList.length > 0
             ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
