@@ -10,7 +10,7 @@ window.CHEM_DATA.chapters = [
   { number: 6, title: "Solutions (Solid–Liquid)", shortTitle: "Solutions", lessons: ["6.1"] },
   { number: 7, title: "Water Treatment & Cement", shortTitle: "Water & Cement", lessons: ["7.1", "7.2"] },
   { number: 8, title: "Fuel Combustion", shortTitle: "Fuel Combustion", lessons: ["8.1"] },
-  { number: 9, title: "Repeated Final Exam MCQs", shortTitle: "Repeated MCQs", lessons: ["9.1"] },
+  { number: 9, title: "Repeated Final Exam Questions", shortTitle: "Repeated Finals", lessons: ["9.1"] },
 ];
 
 window.CHEM_DATA.formulaSheet = [
