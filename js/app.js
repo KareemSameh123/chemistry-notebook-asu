@@ -704,10 +704,28 @@
       renderSidebar();
     });
 
+    function trackPageView() {
+      if (typeof window.gtag !== "function") return;
+      const hash = location.hash || "#home";
+      let title = "Engineering Chemistry — Home";
+      if (state.view === "retry") {
+        title = "Retry Wrong Questions — Engineering Chemistry";
+      } else if (state.view === "lesson" && state.lessonId) {
+        const l = getLesson(state.lessonId);
+        title = l ? `${l.id} ${l.shortTitle || l.title} (${state.tab}) — Engineering Chemistry` : `Lesson ${state.lessonId}`;
+      }
+      window.gtag("event", "page_view", {
+        page_title: title,
+        page_path: location.pathname + hash,
+        page_location: location.href,
+      });
+    }
+
     window.addEventListener("hashchange", () => {
       state.localAttempt = null;
       parseHash(location.hash);
       render();
+      trackPageView();
       window.scrollTo(0, 0);
     });
 
@@ -756,5 +774,6 @@
     const initialHash = location.hash || "#home";
     parseHash(initialHash);
     render();
+    trackPageView();
   });
 })();
